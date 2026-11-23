@@ -13,9 +13,11 @@
 **Reference data source** (as cited in Polar_bench_test's `TASK_REPORT.md`):
 Wang, Mosquera-Lois and Walsh, *PRX Energy* **5**, 043001 (2026),
 doi:10.1103/tzwd-cl3y. Supporting data: Zenodo record
-[22756145](https://zenodo.org/records/22756145). The stage 2/3 `MACE_vse1_*.model`
-files appear to be that paper's published models, not models trained here. This
-still needs confirming file by file, and so does the dataset license.
+[22756145](https://zenodo.org/records/22756145). A 2026-11-20 source audit
+reports that all 379 files under `data/` are byte-identical to this Zenodo
+release, which is licensed CC-BY-4.0. The three stage 2/3 models listed in
+[`MODEL_REGISTRY.md`](MODEL_REGISTRY.md) are the Walsh group's external
+baselines, not models trained by this project.
 
 ## Question
 
@@ -150,12 +152,12 @@ builder. They need only the root environment (no mace/torch).
 * **No finite-size / charge corrections** are applied to the DFT energies (only
   distortions *within* one charge state are compared here, where they cancel).
 * **Target system**: data are Sb2Se3 (V_Sb1, V_Se1), the project target is Sb2Te3.
-* **Dataset license**: the citation is above, but the Zenodo license and a
-  file-by-file match against record 22756145 are still to be confirmed.
-* **MACE-Polar results** live in Polar_bench_test. Its fine-tuning set is built from
-  the same 67 V_Sb1 relaxation trajectories that the benchmark evaluates, with a
-  trajectory-level 85/15 split. Most benchmark targets are therefore in the training
-  set, so fine-tuned scores are in-sample until a held-out evaluation exists.
+* **Dataset source (verified 2026-11-20):** every file under `data/` (379 files) is byte-identical to the Walsh group's Zenodo release.
+  - Dataset: Wang, Mosquera-Lois & Walsh, *Supporting data for "Multi-fidelity Machine Learning Interatomic Potentials for Charged Point Defects"*, Zenodo, doi:10.5281/zenodo.22756145, CC-BY-4.0.
+  - Paper: arXiv:2603.05238. Cite both in any output.
+  - The three trained models in `data/2_*` and `data/3_*` are the authors' external baselines, not fine-tuning done here.
+* **MACE-Polar results** live in `Polar_bench_test`, outside this repository. Its fine-tuning set uses the same 67 V_Sb1 relaxation trajectories that the benchmark evaluates, with a trajectory-level 85/15 split. Most benchmark targets are therefore in the training set; fine-tuned scores are in-sample until a held-out evaluation exists.
+* The five fine-tuning runs' configs, logs, seeds, and checkpoints are not committed here; they should be recorded separately from the Walsh baseline models.
 * **E0 mismatch**: `Charge_embedded_MACE/run.sh` uses E0(Se) = −2.05295446 eV, while
   `3_MF/.../e0s_hse.json` has E0(Se) = −2.05791249 eV (Sb agrees to 2e-7 eV). Confirm
   which isolated-atom energies are correct.
