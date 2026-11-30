@@ -1,0 +1,2 @@
+model,charge_label,charge,n_structures,n_failed,n_bfgs_unconverged,n_dft_excluded,n_candidates,mlip_ground_state,dft_ground_state,ground_state_hit,rmsd_gs_all_A,rmsd_gs_local_A,spearman_rho,spearman_p,mlip_gs_minus_dft_gs_relative_energy_eV,diag_min_rmsd_same_distortion_A,diag_min_rmsd_distortion
+MACE-Q-continuous-LOCO-qm2-seed43,mi2,-2,13,0,0,0,13,D_-10,D_10,False,0.03876262277,0.03429153618,0.2087912088,0.4936218194,4.971999999e-05,0.03722053371,D_-10

@@ -1,0 +1,2 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using MACE-Polar model for MACECalculator with /scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/models/reference/MACE-POLAR-1-M.model

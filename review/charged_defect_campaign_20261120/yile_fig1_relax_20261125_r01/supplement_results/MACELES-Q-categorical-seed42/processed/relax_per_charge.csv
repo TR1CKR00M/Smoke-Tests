@@ -1,0 +1,2 @@
+model,charge_label,charge,n_structures,n_failed,n_bfgs_unconverged,n_dft_excluded,n_candidates,mlip_ground_state,dft_ground_state,ground_state_hit,rmsd_gs_all_A,rmsd_gs_local_A,spearman_rho,spearman_p,mlip_gs_minus_dft_gs_relative_energy_eV,diag_min_rmsd_same_distortion_A,diag_min_rmsd_distortion
+MACELES-Q-categorical-seed42,mi3,-3,2,0,0,0,2,Unperturbed,Rattled,False,0.0631701413,0.06868608793,,,6.366e-05,0.02256017069,Unperturbed

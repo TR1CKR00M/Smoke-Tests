@@ -1,0 +1,126 @@
+torch 2.5.1+cu124 cuda 12.4 gpu NVIDIA L40S
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+2026-11-21 08:07:04.091 INFO: ===========VERIFYING SETTINGS===========
+2026-11-21 08:07:04.091 INFO: MACE version: 0.3.18
+2026-11-21 08:07:04.219 INFO: CUDA version: 12.4, CUDA device: 0
+2026-11-21 08:07:04.400 INFO: ===========LOADING INPUT DATA===========
+2026-11-21 08:07:04.400 INFO: Using heads: ['Default']
+2026-11-21 08:07:04.400 INFO: Using the key specifications to parse data:
+2026-11-21 08:07:04.400 INFO: Default: KeySpecification(info_keys={'energy': 'REF_energy', 'stress': 'REF_stress', 'virials': 'REF_virials', 'dipole': 'dipole', 'head': 'head', 'elec_temp': 'elec_temp', 'total_charge': 'total_charge', 'polarizability': 'polarizability', 'total_spin': 'total_spin'}, arrays_keys={'forces': 'REF_forces', 'charges': 'REF_charges', 'magmom': 'REF_magmom', 'magforces': 'REF_magforces'})
+2026-11-21 08:07:04.400 INFO: =============    Processing head Default     ===========
+2026-11-21 08:07:05.301 INFO: Training set 1/1 [energy: 1989, stress: 0, virials: 0, dipole components: 0, head: 1989, elec_temp: 0, total_charge: 1989, polarizability: 0, total_spin: 1989, forces: 1989, charges: 0, magmom: 0, magforces: 0]
+2026-11-21 08:07:05.303 INFO: Total Training set [energy: 1989, stress: 0, virials: 0, dipole components: 0, head: 1989, elec_temp: 0, total_charge: 1989, polarizability: 0, total_spin: 1989, forces: 1989, charges: 0, magmom: 0, magforces: 0]
+2026-11-21 08:07:05.522 INFO: Validation set 1/1 [energy: 465, stress: 0, virials: 0, dipole components: 0, head: 465, elec_temp: 0, total_charge: 465, polarizability: 0, total_spin: 465, forces: 465, charges: 0, magmom: 0, magforces: 0]
+2026-11-21 08:07:05.523 INFO: Total Validation set [energy: 465, stress: 0, virials: 0, dipole components: 0, head: 465, elec_temp: 0, total_charge: 465, polarizability: 0, total_spin: 465, forces: 465, charges: 0, magmom: 0, magforces: 0]
+2026-11-21 08:07:05.523 INFO: Total number of configurations: train=1989, valid=465, tests=[],
+2026-11-21 08:07:05.541 INFO: Atomic Numbers used: [np.int64(34), np.int64(51)]
+2026-11-21 08:07:05.542 INFO: Isolated Atomic Energies (E0s) not in training file, using command line argument
+2026-11-21 08:07:05.542 INFO: Computing average Atomic Energies using least squares regression
+2026-11-21 08:07:05.564 INFO: Atomic Energies used (z: eV) for head Default: {34: -4.786310201452228, 51: -3.057920406483368}
+2026-11-21 08:07:05.564 INFO: Processing datasets for head 'Default'
+2026-11-21 08:07:07.953 INFO: Combining 1 list datasets for head 'Default'
+2026-11-21 08:07:08.465 INFO: Combining 1 list datasets for head 'Default_valid'
+2026-11-21 08:07:08.465 INFO: Combined validation datasets for Default
+2026-11-21 08:07:08.466 INFO: Head 'Default' training dataset size: 1989
+2026-11-21 08:07:08.466 INFO: Computing average number of neighbors
+2026-11-21 08:07:10.348 INFO: Average number of neighbors: 22.474491119384766
+2026-11-21 08:07:10.349 INFO: During training the following quantities will be reported: energy, forces
+2026-11-21 08:07:10.349 INFO: ===========MODEL DETAILS===========
+2026-11-21 08:07:12.019 INFO: Using embedding specifications from command line arguments
+2026-11-21 08:07:12.020 INFO: Embedding specifications: {'total_charge': {'type': 'continuous', 'per': 'graph', 'in_dim': 1, 'emb_dim': 16}, 'total_spin': {'type': 'categorical', 'per': 'graph', 'num_classes': 2, 'emb_dim': 8, 'offset': -1}}
+2026-11-21 08:07:12.020 INFO: Building model
+2026-11-21 08:07:12.020 INFO: Message passing with 64 channels and max_L=2 (64x0e+64x1o+64x2e)
+2026-11-21 08:07:12.020 INFO: 2 layers, each with correlation order: 3 (body order: 4) and spherical harmonics up to: l=2
+2026-11-21 08:07:12.020 INFO: 8 radial and 5 basis functions
+2026-11-21 08:07:12.020 INFO: Radial cutoff: 5.5 A (total receptive field for each atom: 11.0 A)
+2026-11-21 08:07:12.020 INFO: Distance transform for radial basis functions: None
+2026-11-21 08:07:12.022 INFO: Hidden irreps: 64x0e+64x1o+64x2e
+2026-11-21 08:07:12.024 WARNING: MACE v1.0 removes the silent rewrite of an unsupported --interaction_first to RealAgnosticInteractionBlock (--interaction_first RealAgnosticResidualInteractionBlock is being replaced by RealAgnosticInteractionBlock for --model MACE): a config value the tool overwrites without a word is worse than a rejected one: the run trains a different architecture than the user asked for and nothing says so. v1 fails the combination in config validation. See the MACE v1.0 migration guide.
+2026-11-21 08:07:13.211 INFO: ===========OPTIMIZER INFORMATION===========
+2026-11-21 08:07:13.211 INFO: Using ADAM as parameter optimizer
+2026-11-21 08:07:13.211 INFO: Batch size: 4
+2026-11-21 08:07:13.211 INFO: Using Exponential Moving Average with decay: 0.99
+2026-11-21 08:07:13.212 INFO: Number of gradient updates: 497
+2026-11-21 08:07:13.212 INFO: Learning rate: 0.01, weight decay: 5e-07
+2026-11-21 08:07:13.212 INFO: WeightedEnergyForcesLoss(energy_weight=1.000, forces_weight=100.000)
+2026-11-21 08:07:13.213 INFO: === Layer's learning rates ===
+2026-11-21 08:07:13.213 INFO: Param group 0: lr = 0.01
+2026-11-21 08:07:13.213 INFO: Param group 1: lr = 0.01
+2026-11-21 08:07:13.213 INFO: Param group 2: lr = 0.01
+2026-11-21 08:07:13.213 INFO: Param group 3: lr = 0.01
+2026-11-21 08:07:13.213 INFO: Param group 4: lr = 0.01
+2026-11-21 08:07:13.213 INFO: Param group 5: lr = 0.01
+2026-11-21 08:07:13.215 INFO: Using gradient clipping with tolerance=10.000
+2026-11-21 08:07:13.215 INFO: 
+2026-11-21 08:07:13.215 INFO: ===========TRAINING===========
+2026-11-21 08:07:13.215 INFO: Started training, reporting errors on validation set
+2026-11-21 08:07:13.215 INFO: Loss metrics on validation set
+2026-11-21 08:07:20.048 INFO: Initial: head: Default, loss=6.98163319, RMSE_E_per_atom=  131.68 meV, RMSE_F=  528.29 meV / A
+2026-11-21 08:08:06.211 INFO: Epoch 0: head: Default, loss=1.64186049, RMSE_E_per_atom=  209.94 meV, RMSE_F=  255.35 meV / A
+2026-11-21 08:08:06.234 INFO: Training complete
+2026-11-21 08:08:06.234 INFO: 
+2026-11-21 08:08:06.234 INFO: ===========RESULTS===========
+2026-11-21 08:08:06.235 INFO: Loading checkpoint: /scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_ct_continuous_embedding_smoke/checkpoints/ct_continuous_embedding_smoke_run-4202_epoch-0.pt
+2026-11-21 08:08:06.269 INFO: Loaded Stage one model from epoch 0 for evaluation
+2026-11-21 08:08:06.269 INFO: Saving model to /scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_ct_continuous_embedding_smoke/checkpoints/ct_continuous_embedding_smoke_run-4202.model
+2026-11-21 08:08:06.478 WARNING: MACE v1.0 removes the _compiled.model / _stagetwo_compiled.model side artifacts: a deliberate, recorded removal: v1 checkpoints are neutral-format only and deployment artifacts come solely from the v1 export command. See the MACE v1.0 migration guide.
+2026-11-21 08:08:06.478 INFO: Compiling model, saving metadata to /scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_ct_continuous_embedding_smoke/ct_continuous_embedding_smoke_compiled.model
+2026-11-21 08:08:07.529 WARNING: Compiling the model failed, so ct_continuous_embedding_smoke_compiled.model was not written: 
+Module 'GenericJointEmbedding' has no attribute 'specs' (This attribute exists on the Python module, but we failed to convert Python type: 'dict' to a TorchScript type. Dictionary inputs to traced functions must have consistent type. Found str and int. Its type was inferred; try adding a type annotation for the attribute.):
+  File "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/src/mace/mace/modules/embeddings.py", line 60
+        """
+        embs = []
+        for name, spec in self.specs.items():
+                          ~~~~~~~~~~ <--- HERE
+            feat = features[name]
+            if spec["per"] == "graph":
+
+2026-11-21 08:08:07.531 INFO: Computing metrics for training, validation, and test sets
+2026-11-21 08:08:07.532 INFO: Skipping evaluation for heads: ['pt_head']
+2026-11-21 08:08:07.532 INFO: Evaluating train_Default ...
+2026-11-21 08:08:32.566 INFO: Evaluating valid_Default ...
+2026-11-21 08:08:37.283 INFO: Error-table on TRAIN and VALID:
++---------------+---------------------+------------------+-------------------+
+|  config_type  | RMSE E / meV / atom | RMSE F / meV / A | relative F RMSE % |
++---------------+---------------------+------------------+-------------------+
+| train_Default |          233.5      |        171.9     |         42.11     |
+| valid_Default |          209.9      |        255.3     |         48.34     |
++---------------+---------------------+------------------+-------------------+
+2026-11-21 08:09:25.406 INFO: Done
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+{
+  "metrics": {
+    "heldout_charge": -2,
+    "test_frames": 78,
+    "test_trajectory_count": 2,
+    "test_trajectory_ids": [
+      "q-2/D_-10",
+      "q-2/D_30"
+    ],
+    "raw_energy_mae_eV": 16.66910233229517,
+    "raw_energy_rmse_eV": 16.72517095066536,
+    "force_component_mae_eV_A": 0.06897530969803635,
+    "force_component_rmse_eV_A": 0.13536134523401383,
+    "within_charge_energy_spearman": 0.7007398048800972,
+    "whole_test_selection_regret_eV": 0.07050439000002484,
+    "dft_selected_trajectory": "q-2/D_-10",
+    "model_selected_trajectory": "q-2/D_-10",
+    "per_trajectory": [
+      {
+        "trajectory_id": "q-2/D_-10",
+        "frames": 37,
+        "spearman": 0.4946950396930298,
+        "selection_regret_eV": 0.07050439000002484
+      },
+      {
+        "trajectory_id": "q-2/D_30",
+        "frames": 41,
+        "spearman": 0.9973863193754104,
+        "selection_regret_eV": 0.00015197999999827516
+      }
+    ],
+    "energy_offset_calibration": "none; held-out charge is absent from validation"
+  },
+  "metrics_path": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_ct_continuous_embedding_smoke/heldout_smoke/metrics.json",
+  "predictions_path": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_ct_continuous_embedding_smoke/heldout_smoke/test_predictions.csv"
+}

@@ -1,0 +1,6 @@
+model,charge_label,charge,n_structures,n_failed,n_bfgs_unconverged,n_dft_excluded,n_candidates,mlip_ground_state,dft_ground_state,ground_state_hit,rmsd_gs_all_A,rmsd_gs_local_A,spearman_rho,spearman_p,mlip_gs_minus_dft_gs_relative_energy_eV,diag_min_rmsd_same_distortion_A,diag_min_rmsd_distortion
+MACE-POLAR-1-M-zero-shot,mi3,-3,13,0,1,0,12,D_40,D_0,False,0.3203028902,0.5278278066,0.3191810469,0.311894298,0.00025021,0.1843830551,D_-10
+MACE-POLAR-1-M-zero-shot,mi2,-2,13,0,0,0,13,D_-50,D_10,False,0.4124491328,0.891537506,-0.5989003598,0.03055437319,0.10768359,0.1807668693,D_10
+MACE-POLAR-1-M-zero-shot,mi1,-1,13,0,0,0,13,D_-40,D_-50,False,0.2155496429,0.2232194119,0.014171188,0.9633516031,8.664000001e-05,0.1988053422,D_10
+MACE-POLAR-1-M-zero-shot,neu,0,13,0,1,0,12,D_-30,D_-40,False,0.2002961397,0.2987899979,0.6631651152,0.01873487539,0.00016837,0.1831508078,D_-10
+MACE-POLAR-1-M-zero-shot,pl1,1,13,0,0,1,12,D_-30,D_-20,False,0.2194677057,0.2943645374,0.6336769541,0.02693536523,0.00062244,0.2188209956,D_-30
