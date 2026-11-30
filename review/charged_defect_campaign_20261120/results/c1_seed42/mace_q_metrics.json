@@ -1,0 +1,123 @@
+{
+  "model_path": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_mace_q_seed42/mace_q_seed42.model",
+  "model_sha256": "f60368bbd918fa1b05f658381d153b4ae8742068ffaa7a79398aaa68267af452",
+  "model_family": "mace",
+  "training_seed": 42,
+  "valid_path": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/data/valid.xyz",
+  "valid_sha256": "db7eac83baa0c5f2159a153d835dbc41c8037e5dee7d3301b6302f253a29f08d",
+  "test_path": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/data/test.xyz",
+  "test_sha256": "7a9070f1abe0506ebfa1a0dbc033cda8f8ccec246805ad3ef2a5af85654e6826",
+  "torch_version": "2.5.1+cu124",
+  "torch_cuda_version": "12.4",
+  "gpu": "NVIDIA L40S",
+  "energy_offset_calibration": "one mean residual per charge, fitted only on validation split",
+  "metrics_by_charge": {
+    "-3": {
+      "test_frames": 79,
+      "raw_energy_mae_eV": 0.24338331556368664,
+      "raw_energy_rmse_eV": 0.2627319443391466,
+      "valid_offset_eV_removed": 0.08743185958491452,
+      "offset_corrected_energy_mae_eV": 0.33081517514860104,
+      "offset_corrected_energy_rmse_eV": 0.3452988797984364,
+      "within_q_energy_spearman": 0.9989349480328237,
+      "force_component_rmse_eV_A": 0.029905562308212015,
+      "force_component_mae_eV_A": 0.013375203112162386,
+      "force_atom_vector_error_mae_eV_A": 0.02701602152019508
+    },
+    "-2": {
+      "test_frames": 117,
+      "raw_energy_mae_eV": 0.40332241683927617,
+      "raw_energy_rmse_eV": 0.41563352916292773,
+      "valid_offset_eV_removed": -0.4431498514370396,
+      "offset_corrected_energy_mae_eV": 0.09034167946704535,
+      "offset_corrected_energy_rmse_eV": 0.10802075349669893,
+      "within_q_energy_spearman": 0.9627319195654859,
+      "force_component_rmse_eV_A": 0.020677882036045144,
+      "force_component_mae_eV_A": 0.012348109360717755,
+      "force_atom_vector_error_mae_eV_A": 0.0246174710295154
+    },
+    "-1": {
+      "test_frames": 86,
+      "raw_energy_mae_eV": 0.09192473415788625,
+      "raw_energy_rmse_eV": 0.18216160658594524,
+      "valid_offset_eV_removed": 0.0439607990477864,
+      "offset_corrected_energy_mae_eV": 0.11917614303488828,
+      "offset_corrected_energy_rmse_eV": 0.204275441528214,
+      "within_q_energy_spearman": 0.999349002041956,
+      "force_component_rmse_eV_A": 0.027335802272124187,
+      "force_component_mae_eV_A": 0.016259431786591644,
+      "force_atom_vector_error_mae_eV_A": 0.03294131623162227
+    },
+    "0": {
+      "test_frames": 127,
+      "raw_energy_mae_eV": 0.5950720012487712,
+      "raw_energy_rmse_eV": 0.7341001131363992,
+      "valid_offset_eV_removed": 0.7373881422814249,
+      "offset_corrected_energy_mae_eV": 0.4616931408260743,
+      "offset_corrected_energy_rmse_eV": 0.5574121235598324,
+      "within_q_energy_spearman": -0.11218438347227927,
+      "force_component_rmse_eV_A": 0.08001154673090584,
+      "force_component_mae_eV_A": 0.042819830949591554,
+      "force_atom_vector_error_mae_eV_A": 0.08658085643118552
+    },
+    "1": {
+      "test_frames": 114,
+      "raw_energy_mae_eV": 2.4167746045165157,
+      "raw_energy_rmse_eV": 2.5547660541356847,
+      "valid_offset_eV_removed": 1.5611603129544371,
+      "offset_corrected_energy_mae_eV": 1.1260939789458537,
+      "offset_corrected_energy_rmse_eV": 1.1908425245402232,
+      "within_q_energy_spearman": -0.05729734108260263,
+      "force_component_rmse_eV_A": 0.12416748170144463,
+      "force_component_mae_eV_A": 0.06913637863414489,
+      "force_atom_vector_error_mae_eV_A": 0.14216765796550393
+    }
+  },
+  "heldout_minimum_selection": {
+    "-3": {
+      "test_candidate_frames": 79,
+      "dft_selected_candidate": "mi3/Unperturbed/OUTCAR_Un",
+      "model_selected_candidate": "mi3/Unperturbed/OUTCAR_Un",
+      "selected_configuration_regret_eV": 0.0,
+      "within_20meV_of_dft_minimum": true,
+      "metric_scope": "lowest-energy selection among held-out single-point frames; not a relaxed ground-state search"
+    },
+    "-2": {
+      "test_candidate_frames": 117,
+      "dft_selected_candidate": "mi2/D_-40/OUTCAR_-40",
+      "model_selected_candidate": "mi2/D_-40/OUTCAR_-40",
+      "selected_configuration_regret_eV": 0.0036848499999848627,
+      "within_20meV_of_dft_minimum": true,
+      "metric_scope": "lowest-energy selection among held-out single-point frames; not a relaxed ground-state search"
+    },
+    "-1": {
+      "test_candidate_frames": 86,
+      "dft_selected_candidate": "mi1/D_20/OUTCAR_20",
+      "model_selected_candidate": "mi1/D_20/OUTCAR_20",
+      "selected_configuration_regret_eV": 0.0,
+      "within_20meV_of_dft_minimum": true,
+      "metric_scope": "lowest-energy selection among held-out single-point frames; not a relaxed ground-state search"
+    },
+    "0": {
+      "test_candidate_frames": 127,
+      "dft_selected_candidate": "neu/D_-40/OUTCAR_-40",
+      "model_selected_candidate": "neu/D_50/OUTCAR_50",
+      "selected_configuration_regret_eV": 0.2514951399999745,
+      "within_20meV_of_dft_minimum": false,
+      "metric_scope": "lowest-energy selection among held-out single-point frames; not a relaxed ground-state search"
+    },
+    "1": {
+      "test_candidate_frames": 114,
+      "dft_selected_candidate": "pl1/D_-20/OUTCAR_-20",
+      "model_selected_candidate": "pl1/D_-20/OUTCAR_-20",
+      "selected_configuration_regret_eV": 0.5884029399999804,
+      "within_20meV_of_dft_minimum": false,
+      "metric_scope": "lowest-energy selection among held-out single-point frames; not a relaxed ground-state search"
+    }
+  },
+  "limitations": [
+    "held-out split excludes complete distortion trajectories but all configurations are from one fixed 59-atom V_Sb1 cell",
+    "energies are PBE+D3 and charge-conditioned; cross-charge formation energies require chemical-potential and finite-size conventions",
+    "minimum-selection score is only among existing held-out single-point frames, not independent relaxed minima"
+  ]
+}

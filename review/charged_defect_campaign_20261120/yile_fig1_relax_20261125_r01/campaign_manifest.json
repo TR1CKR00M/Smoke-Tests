@@ -1,0 +1,385 @@
+{
+  "campaign_id": "yile_fig1_relax_20261125_r01",
+  "status": "COMPLETED_OPERATIONAL; Rockfish relaxations collected, global-ground-state audit and publication-style figures rendered; interpretation remains evidence-bounded",
+  "scope": "65 common D_-60..D_60 starts plus q=-3 Unperturbed and Rattled (67 total for full-scope models); C2 LOCO models evaluated only on their declared held-out q (15 starts for q=-3, 13 otherwise).",
+  "input_root": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/data/raw/1_FM_benchmark/V_Sb1/DFT_PBE",
+  "remote_run_root": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/yile_fig1_relax_20261125_r01",
+  "git_payload_policy": "Compact result tables, logs, inputs manifests, scripts, and vector/raster figures are committed. Raw .extxyz geometries and model/checkpoint binaries remain in the documented local/Rockfish archives and are covered by SHA256 manifests.",
+  "reference": "PBE+D3; q=+1,D_-60 unconverged, retained and excluded from paired energy/RMSD acceptance.",
+  "relaxation": {
+    "optimizer": "ASE BFGS",
+    "fmax_eV_per_A": 0.05,
+    "steps": 200,
+    "dtype": "float32",
+    "device": "CUDA"
+  },
+  "charge_spin": {
+    "charge_aliases": [
+      "charge",
+      "total_charge"
+    ],
+    "spin_aliases": [
+      "spin",
+      "total_spin"
+    ],
+    "multiplicity_by_q": {
+      "-3": 1,
+      "-2": 2,
+      "-1": 1,
+      "0": 2,
+      "1": 1
+    },
+    "spin_note": "This reproduces the C1/C2 dataset convention; it is not derived from each DFT OUTCAR magnetization."
+  },
+  "models": [
+    {
+      "model_name": "MACE-MH-1",
+      "kind": "mace",
+      "charges": "mi3,mi2,mi1,neu,pl1",
+      "seed": "NA",
+      "scope": "Yile figure baseline",
+      "overlap": "foundation checkpoint; no local trajectory fine-tuning",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/projects/polar_benchmark/model/mace-mh-1.model",
+      "source_sha256": "a522eb7f59c7879963d41586528f4980baf33e086c94aa92e3eafdeccad3be47",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/models/reference/mace-mh-1.model"
+    },
+    {
+      "model_name": "MACE-MPA-0-Medium",
+      "kind": "mace",
+      "charges": "mi3,mi2,mi1,neu,pl1",
+      "seed": "NA",
+      "scope": "Yile figure baseline",
+      "overlap": "foundation checkpoint; no local trajectory fine-tuning",
+      "source_path": "/Users/alina/Project/26MotifEvolve/mace/mace/calculators/foundations_models/mace-mpa-0-medium.model",
+      "source_sha256": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/src/mace/mace/calculators/foundations_models/mace-mpa-0-medium.model"
+    },
+    {
+      "model_name": "MACE-OMAT-0-Medium",
+      "kind": "mace",
+      "charges": "mi3,mi2,mi1,neu,pl1",
+      "seed": "NA",
+      "scope": "Yile figure baseline",
+      "overlap": "foundation checkpoint; no local trajectory fine-tuning",
+      "source_path": "/Users/alina/Project/migrationbench-archive/downloads_20261110/mace-models/mace-omat-0-medium.model",
+      "source_sha256": "d4b14be9afa294eebdbe31a0280b26a0fa29715771e978cbfd3ca24e0d90307a",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/yile_fig1_relax_20261125_r01/models/mace-omat-0-medium.model"
+    },
+    {
+      "model_name": "MACE-POLAR-1-M-zero-shot",
+      "kind": "polar",
+      "charges": "mi3,mi2,mi1,neu,pl1",
+      "seed": "NA",
+      "scope": "Yile figure baseline",
+      "overlap": "zero-shot; no local fine-tuning",
+      "source_path": "/Users/alina/Project/migrationbench-archive/downloads_20261110/mace-models/MACE-POLAR-1-M.model",
+      "source_sha256": "fab8b8713c832f31a2a853aaa22fd638be8a369cbf5095e6b3e982a18d10e93a",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/models/reference/MACE-POLAR-1-M.model"
+    },
+    {
+      "model_name": "MACE-POLAR-1-M-C1-finetuned-seed42",
+      "kind": "polar",
+      "charges": "mi3,mi2,mi1,neu,pl1",
+      "seed": "42",
+      "scope": "local C1 fine-tuned diagnostic, not Yile's original FT checkpoint",
+      "overlap": "55/65 Figure-1 q×distortion labels in C1 train or validation; only 9 in primary test",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_polar_seed42/polarmace_ft_seed42.model",
+      "source_sha256": "e46dbab0dee7d28d68bf7067c92bce4e8f01556f50e9d04a72f7f8a58ce82a4c",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_polarmace_ft_seed42/polarmace_ft_seed42.model"
+    },
+    {
+      "model_name": "MACE-Q-categorical-seed42",
+      "kind": "mace",
+      "charges": "mi3,mi2,mi1,neu,pl1",
+      "seed": "42",
+      "scope": "local C1 categorical-Q diagnostic",
+      "overlap": "45/65 in train, 10/65 in validation, 9/65 in primary test; 1 excluded DFT point",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_seed42/models/mace_q_seed42.model",
+      "source_sha256": "f60368bbd918fa1b05f658381d153b4ae8742068ffaa7a79398aaa68267af452",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_mace_q_seed42/mace_q_seed42.model"
+    },
+    {
+      "model_name": "MACE-Q-categorical-seed43",
+      "kind": "mace",
+      "charges": "mi3,mi2,mi1,neu,pl1",
+      "seed": "43",
+      "scope": "local C1 categorical-Q diagnostic",
+      "overlap": "45/65 in train, 10/65 in validation, 9/65 in primary test; 1 excluded DFT point",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_seed43/models/mace_q_seed43.model",
+      "source_sha256": "7de681a2ffb139dc75faf33e8e7ccb9be795f5c90ed7d66e273a31c9cd894d6c",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_mace_q_seed43/mace_q_seed43.model"
+    },
+    {
+      "model_name": "MACELES-Q-categorical-seed42",
+      "kind": "mace",
+      "charges": "mi3,mi2,mi1,neu,pl1",
+      "seed": "42",
+      "scope": "local C1 categorical-Q diagnostic",
+      "overlap": "45/65 in train, 10/65 in validation, 9/65 in primary test; 1 excluded DFT point",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_seed42/models/maceles_q_seed42.model",
+      "source_sha256": "176cb5ccddebe7a6ad1fb16adc484bcfe3069574b097e2833061cd61ff3ef2af",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_maceles_q_seed42/maceles_q_seed42.model"
+    },
+    {
+      "model_name": "MACELES-Q-categorical-seed43",
+      "kind": "mace",
+      "charges": "mi3,mi2,mi1,neu,pl1",
+      "seed": "43",
+      "scope": "local C1 categorical-Q diagnostic",
+      "overlap": "45/65 in train, 10/65 in validation, 9/65 in primary test; 1 excluded DFT point",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_seed43/models/maceles_q_seed43.model",
+      "source_sha256": "dfdddf58660fa5c5cc902938428922e17514bb5fd5e8ddeb82cd42cf3af08f6d",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_maceles_q_seed43/maceles_q_seed43.model"
+    },
+    {
+      "model_name": "MACE-Q-continuous-LOCO-qm3-seed42",
+      "kind": "mace",
+      "charges": "mi3",
+      "seed": "42",
+      "scope": "C2 leave-q-out relaxation profile at q=-3; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_mace_ct_qm3_seed42/mace_ct_qm3_seed42.model",
+      "source_sha256": "c1514c5fe4faaf9138049f10cefe1211d96b1af0255015ba550b2f0424836e5e",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_mace_ct_qm3_seed42/mace_ct_qm3_seed42.model"
+    },
+    {
+      "model_name": "MACE-Q-continuous-LOCO-qm3-seed43",
+      "kind": "mace",
+      "charges": "mi3",
+      "seed": "43",
+      "scope": "C2 leave-q-out relaxation profile at q=-3; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_mace_ct_qm3_seed43/mace_ct_qm3_seed43.model",
+      "source_sha256": "7b8df35109692a365b918db28b552ed14e0945b875d62c808f7b0d3dc4672b18",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_mace_ct_qm3_seed43/mace_ct_qm3_seed43.model"
+    },
+    {
+      "model_name": "MACE-Q-continuous-LOCO-qm2-seed42",
+      "kind": "mace",
+      "charges": "mi2",
+      "seed": "42",
+      "scope": "C2 leave-q-out relaxation profile at q=-2; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_mace_ct_qm2_seed42/mace_ct_qm2_seed42.model",
+      "source_sha256": "ce12814dc08dcb5429dfb043c0bcefa0d9e821cf80bfa4cb50d66501439d8934",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_mace_ct_qm2_seed42/mace_ct_qm2_seed42.model"
+    },
+    {
+      "model_name": "MACE-Q-continuous-LOCO-qm2-seed43",
+      "kind": "mace",
+      "charges": "mi2",
+      "seed": "43",
+      "scope": "C2 leave-q-out relaxation profile at q=-2; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_mace_ct_qm2_seed43/mace_ct_qm2_seed43.model",
+      "source_sha256": "e16925c306858fb2cbffd4c793194ce64eec1e3151a80f10116e2d9bad453a68",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_mace_ct_qm2_seed43/mace_ct_qm2_seed43.model"
+    },
+    {
+      "model_name": "MACE-Q-continuous-LOCO-qm1-seed42",
+      "kind": "mace",
+      "charges": "mi1",
+      "seed": "42",
+      "scope": "C2 leave-q-out relaxation profile at q=-1; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_mace_ct_qm1_seed42/mace_ct_qm1_seed42.model",
+      "source_sha256": "1ac1efe0ad860fb99bb12fd3cfd61a7947878c5f7dab24767c8a93a7260f1e0f",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_mace_ct_qm1_seed42/mace_ct_qm1_seed42.model"
+    },
+    {
+      "model_name": "MACE-Q-continuous-LOCO-qm1-seed43",
+      "kind": "mace",
+      "charges": "mi1",
+      "seed": "43",
+      "scope": "C2 leave-q-out relaxation profile at q=-1; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_mace_ct_qm1_seed43/mace_ct_qm1_seed43.model",
+      "source_sha256": "08f26b4d12ac96a3870e8981d1988fc631eb58121ec0ca539e55afe817ad79f1",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_mace_ct_qm1_seed43/mace_ct_qm1_seed43.model"
+    },
+    {
+      "model_name": "MACE-Q-continuous-LOCO-qp0-seed42",
+      "kind": "mace",
+      "charges": "neu",
+      "seed": "42",
+      "scope": "C2 leave-q-out relaxation profile at q=0; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_mace_ct_qp0_seed42/mace_ct_qp0_seed42.model",
+      "source_sha256": "f6d30bbe0621c145ebffa15398d826246470eb48ba29de60bc67babe5a3d1c1c",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_mace_ct_qp0_seed42/mace_ct_qp0_seed42.model"
+    },
+    {
+      "model_name": "MACE-Q-continuous-LOCO-qp0-seed43",
+      "kind": "mace",
+      "charges": "neu",
+      "seed": "43",
+      "scope": "C2 leave-q-out relaxation profile at q=0; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_mace_ct_qp0_seed43/mace_ct_qp0_seed43.model",
+      "source_sha256": "7e720bb618441c0a3c5e7538cb07e503712ae93678b9124ed9657f1baf4417d6",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_mace_ct_qp0_seed43/mace_ct_qp0_seed43.model"
+    },
+    {
+      "model_name": "MACE-Q-continuous-LOCO-qp1-seed42",
+      "kind": "mace",
+      "charges": "pl1",
+      "seed": "42",
+      "scope": "C2 leave-q-out relaxation profile at q=1; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_mace_ct_qp1_seed42/mace_ct_qp1_seed42.model",
+      "source_sha256": "1f6b434a1b488ab5b9de78e0a97feb1ee7b8842557eaae86c69ba6d61760fdb2",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_mace_ct_qp1_seed42/mace_ct_qp1_seed42.model"
+    },
+    {
+      "model_name": "MACE-Q-continuous-LOCO-qp1-seed43",
+      "kind": "mace",
+      "charges": "pl1",
+      "seed": "43",
+      "scope": "C2 leave-q-out relaxation profile at q=1; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_mace_ct_qp1_seed43/mace_ct_qp1_seed43.model",
+      "source_sha256": "5c19e36082128ef07cb9978e3d92352b77b425c81b3bb6a2f1983869bafb629a",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_mace_ct_qp1_seed43/mace_ct_qp1_seed43.model"
+    },
+    {
+      "model_name": "MACELES-Q-continuous-LOCO-qm3-seed42",
+      "kind": "mace",
+      "charges": "mi3",
+      "seed": "42",
+      "scope": "C2 leave-q-out relaxation profile at q=-3; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_maceles_ct_qm3_seed42/maceles_ct_qm3_seed42.model",
+      "source_sha256": "cbfce146d4b1db024fb31df025f933cd5b599792dcce550116af4f4cbf4f409f",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_maceles_ct_qm3_seed42/maceles_ct_qm3_seed42.model"
+    },
+    {
+      "model_name": "MACELES-Q-continuous-LOCO-qm3-seed43",
+      "kind": "mace",
+      "charges": "mi3",
+      "seed": "43",
+      "scope": "C2 leave-q-out relaxation profile at q=-3; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_maceles_ct_qm3_seed43/maceles_ct_qm3_seed43.model",
+      "source_sha256": "da3d6d6d6688365a8ecb520e89fda82ef2c450e19ef3843c56939b313a4c48ed",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_maceles_ct_qm3_seed43/maceles_ct_qm3_seed43.model"
+    },
+    {
+      "model_name": "MACELES-Q-continuous-LOCO-qm2-seed42",
+      "kind": "mace",
+      "charges": "mi2",
+      "seed": "42",
+      "scope": "C2 leave-q-out relaxation profile at q=-2; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_maceles_ct_qm2_seed42/maceles_ct_qm2_seed42.model",
+      "source_sha256": "622014baad181f4f8a7a5f8376607dc1ff081b24bb9152664792da66a2717f58",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_maceles_ct_qm2_seed42/maceles_ct_qm2_seed42.model"
+    },
+    {
+      "model_name": "MACELES-Q-continuous-LOCO-qm2-seed43",
+      "kind": "mace",
+      "charges": "mi2",
+      "seed": "43",
+      "scope": "C2 leave-q-out relaxation profile at q=-2; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_maceles_ct_qm2_seed43/maceles_ct_qm2_seed43.model",
+      "source_sha256": "582054da3134597bbd3439b6f9562ec36d377c540ce46d713c8de4fa96c946bf",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_maceles_ct_qm2_seed43/maceles_ct_qm2_seed43.model"
+    },
+    {
+      "model_name": "MACELES-Q-continuous-LOCO-qm1-seed42",
+      "kind": "mace",
+      "charges": "mi1",
+      "seed": "42",
+      "scope": "C2 leave-q-out relaxation profile at q=-1; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_maceles_ct_qm1_seed42/maceles_ct_qm1_seed42.model",
+      "source_sha256": "95c796758b66d290237e207b4b6fa6b2089433dbf817c0e433c992031c5b4adb",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_maceles_ct_qm1_seed42/maceles_ct_qm1_seed42.model"
+    },
+    {
+      "model_name": "MACELES-Q-continuous-LOCO-qm1-seed43",
+      "kind": "mace",
+      "charges": "mi1",
+      "seed": "43",
+      "scope": "C2 leave-q-out relaxation profile at q=-1; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_maceles_ct_qm1_seed43/maceles_ct_qm1_seed43.model",
+      "source_sha256": "17ed7dde81cbcbcd61cc889f7e9e39c9d3312f6f528e421e154f6370558058e2",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_maceles_ct_qm1_seed43/maceles_ct_qm1_seed43.model"
+    },
+    {
+      "model_name": "MACELES-Q-continuous-LOCO-qp0-seed42",
+      "kind": "mace",
+      "charges": "neu",
+      "seed": "42",
+      "scope": "C2 leave-q-out relaxation profile at q=0; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_maceles_ct_qp0_seed42/maceles_ct_qp0_seed42.model",
+      "source_sha256": "5afc2934bab479737923b36689d598a44b3e22e0b7cdb81953376b88554687c0",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_maceles_ct_qp0_seed42/maceles_ct_qp0_seed42.model"
+    },
+    {
+      "model_name": "MACELES-Q-continuous-LOCO-qp0-seed43",
+      "kind": "mace",
+      "charges": "neu",
+      "seed": "43",
+      "scope": "C2 leave-q-out relaxation profile at q=0; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_maceles_ct_qp0_seed43/maceles_ct_qp0_seed43.model",
+      "source_sha256": "49581aa1c583c32384ff3112c5c309dbec74096eee66d6291ae2800a2510c601",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_maceles_ct_qp0_seed43/maceles_ct_qp0_seed43.model"
+    },
+    {
+      "model_name": "MACELES-Q-continuous-LOCO-qp1-seed42",
+      "kind": "mace",
+      "charges": "pl1",
+      "seed": "42",
+      "scope": "C2 leave-q-out relaxation profile at q=1; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_maceles_ct_qp1_seed42/maceles_ct_qp1_seed42.model",
+      "source_sha256": "aa8351af90bace0ccee41004282cc4d97337ad7d8aef1c96478a4185a525d99a",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_maceles_ct_qp1_seed42/maceles_ct_qp1_seed42.model"
+    },
+    {
+      "model_name": "MACELES-Q-continuous-LOCO-qp1-seed43",
+      "kind": "mace",
+      "charges": "pl1",
+      "seed": "43",
+      "scope": "C2 leave-q-out relaxation profile at q=1; spin follows campaign multiplicity alias",
+      "overlap": "held-out q absent from C2 train and validation; all 13 grid starts exceed the frozen 4-path held-out set",
+      "source_path": "/Users/alina/Project/Mentee/Smoke-Tests/review/charged_defect_campaign_20261120/results/c1_charge_transfer/runs/c1_maceles_ct_qp1_seed43/maceles_ct_qp1_seed43.model",
+      "source_sha256": "b97704a3907a0dbc236a5e74a06b5599f078dff4e41267d652ed4325354f8ac9",
+      "remote_model": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_maceles_ct_qp1_seed43/maceles_ct_qp1_seed43.model"
+    }
+  ],
+  "jobs": {
+    "initial_array": "33289388 (indices 4-28 completed; indices 0-3 failed at TSV parsing and are retained in logs)",
+    "repair_array": "33289425 (indices 0-3 completed, exit 0)",
+    "q_minus3_extra_starts": "33289553 (13 model tasks completed, exit 0)",
+    "preflight": "33289359 (29 checkpoint energy/force finite checks passed)",
+    "live_jobs": "none for this campaign"
+  },
+  "results": {
+    "model_start_rows": 871,
+    "bfgs_converged": 809,
+    "bfgs_nonconverged": 62,
+    "valid_same_distortion_dft_rmsd_pairs": 803,
+    "global_ground_state_rmsd_values": 809,
+    "profile_coverage_complete_model_charge_slices": 51,
+    "profile_coverage_partial_model_charge_slices": 14,
+    "profile_coverage_missing_model_charge_slices": 0,
+    "q_plus1_continuous_LOCO": "All four MACE-Q/MACELES-Q seed checkpoints failed to converge on all 13 q=+1 starts within 200 BFGS steps; retained as attempted failures."
+  },
+  "upstream_yile": {
+    "repository": "https://github.com/TR1CKR00M/Polar_bench_test",
+    "commit": "fe3ca5115e28c34ae2a380be7f7830547bf6adb9",
+    "all_distortions_rows": 469,
+    "series": 7,
+    "starts_per_series": {
+      "q=-3": 15,
+      "other_q": 13
+    }
+  },
+  "output_manifest": "artifact_manifest.json",
+  "comparison": "Three shared baseline families: common-grid relative-energy MAE 3.0 meV MH-1, 12.7 meV MPA-0-Medium, 4.0 meV OMAT-0-Medium; per-charge RMSD and GS identity are in YILE_FIG1_RERUN_AGREEMENT.csv."
+}

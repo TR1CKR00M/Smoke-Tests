@@ -1,0 +1,181 @@
+{
+  "point_rows": 871,
+  "profile_rows": 603,
+  "coverage_rows": 65,
+  "per_model": {
+    "MACE-MH-1": {
+      "csv_present": true,
+      "supplement_csv_present": true,
+      "n_rows": 67,
+      "expected": 67
+    },
+    "MACE-MPA-0-Medium": {
+      "csv_present": true,
+      "supplement_csv_present": true,
+      "n_rows": 67,
+      "expected": 67
+    },
+    "MACE-OMAT-0-Medium": {
+      "csv_present": true,
+      "supplement_csv_present": true,
+      "n_rows": 67,
+      "expected": 67
+    },
+    "MACE-POLAR-1-M-zero-shot": {
+      "csv_present": true,
+      "supplement_csv_present": true,
+      "n_rows": 67,
+      "expected": 67
+    },
+    "MACE-POLAR-1-M-C1-finetuned-seed42": {
+      "csv_present": true,
+      "supplement_csv_present": true,
+      "n_rows": 67,
+      "expected": 67
+    },
+    "MACE-Q-categorical-seed42": {
+      "csv_present": true,
+      "supplement_csv_present": true,
+      "n_rows": 67,
+      "expected": 67
+    },
+    "MACE-Q-categorical-seed43": {
+      "csv_present": true,
+      "supplement_csv_present": true,
+      "n_rows": 67,
+      "expected": 67
+    },
+    "MACELES-Q-categorical-seed42": {
+      "csv_present": true,
+      "supplement_csv_present": true,
+      "n_rows": 67,
+      "expected": 67
+    },
+    "MACELES-Q-categorical-seed43": {
+      "csv_present": true,
+      "supplement_csv_present": true,
+      "n_rows": 67,
+      "expected": 67
+    },
+    "MACE-Q-continuous-LOCO-qm3-seed42": {
+      "csv_present": true,
+      "supplement_csv_present": true,
+      "n_rows": 15,
+      "expected": 15
+    },
+    "MACE-Q-continuous-LOCO-qm3-seed43": {
+      "csv_present": true,
+      "supplement_csv_present": true,
+      "n_rows": 15,
+      "expected": 15
+    },
+    "MACE-Q-continuous-LOCO-qm2-seed42": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACE-Q-continuous-LOCO-qm2-seed43": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACE-Q-continuous-LOCO-qm1-seed42": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACE-Q-continuous-LOCO-qm1-seed43": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACE-Q-continuous-LOCO-qp0-seed42": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACE-Q-continuous-LOCO-qp0-seed43": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACE-Q-continuous-LOCO-qp1-seed42": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACE-Q-continuous-LOCO-qp1-seed43": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACELES-Q-continuous-LOCO-qm3-seed42": {
+      "csv_present": true,
+      "supplement_csv_present": true,
+      "n_rows": 15,
+      "expected": 15
+    },
+    "MACELES-Q-continuous-LOCO-qm3-seed43": {
+      "csv_present": true,
+      "supplement_csv_present": true,
+      "n_rows": 15,
+      "expected": 15
+    },
+    "MACELES-Q-continuous-LOCO-qm2-seed42": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACELES-Q-continuous-LOCO-qm2-seed43": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACELES-Q-continuous-LOCO-qm1-seed42": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACELES-Q-continuous-LOCO-qm1-seed43": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACELES-Q-continuous-LOCO-qp0-seed42": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACELES-Q-continuous-LOCO-qp0-seed43": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACELES-Q-continuous-LOCO-qp1-seed42": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    },
+    "MACELES-Q-continuous-LOCO-qp1-seed43": {
+      "csv_present": true,
+      "supplement_csv_present": false,
+      "n_rows": 13,
+      "expected": 13
+    }
+  }
+}

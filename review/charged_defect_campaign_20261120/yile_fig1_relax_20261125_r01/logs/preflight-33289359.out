@@ -1,0 +1,32 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+MACE-MH-1 PASS 
+MACE-MPA-0-Medium PASS 
+MACE-OMAT-0-Medium PASS 
+Using MACE-Polar model for MACECalculator with /scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/models/reference/MACE-POLAR-1-M.model
+MACE-POLAR-1-M-zero-shot PASS 
+Using MACE-Polar model for MACECalculator with /scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_polarmace_ft_seed42/polarmace_ft_seed42.model
+MACE-POLAR-1-M-C1-finetuned-seed42 PASS 
+MACE-Q-categorical-seed42 PASS 
+MACE-Q-categorical-seed43 PASS 
+MACELES-Q-categorical-seed42 PASS 
+MACELES-Q-categorical-seed43 PASS 
+MACE-Q-continuous-LOCO-qm3-seed42 PASS 
+MACE-Q-continuous-LOCO-qm3-seed43 PASS 
+MACE-Q-continuous-LOCO-qm2-seed42 PASS 
+MACE-Q-continuous-LOCO-qm2-seed43 PASS 
+MACE-Q-continuous-LOCO-qm1-seed42 PASS 
+MACE-Q-continuous-LOCO-qm1-seed43 PASS 
+MACE-Q-continuous-LOCO-qp0-seed42 PASS 
+MACE-Q-continuous-LOCO-qp0-seed43 PASS 
+MACE-Q-continuous-LOCO-qp1-seed42 PASS 
+MACE-Q-continuous-LOCO-qp1-seed43 PASS 
+MACELES-Q-continuous-LOCO-qm3-seed42 PASS 
+MACELES-Q-continuous-LOCO-qm3-seed43 PASS 
+MACELES-Q-continuous-LOCO-qm2-seed42 PASS 
+MACELES-Q-continuous-LOCO-qm2-seed43 PASS 
+MACELES-Q-continuous-LOCO-qm1-seed42 PASS 
+MACELES-Q-continuous-LOCO-qm1-seed43 PASS 
+MACELES-Q-continuous-LOCO-qp0-seed42 PASS 
+MACELES-Q-continuous-LOCO-qp0-seed43 PASS 
+MACELES-Q-continuous-LOCO-qp1-seed42 PASS 
+MACELES-Q-continuous-LOCO-qp1-seed43 PASS 

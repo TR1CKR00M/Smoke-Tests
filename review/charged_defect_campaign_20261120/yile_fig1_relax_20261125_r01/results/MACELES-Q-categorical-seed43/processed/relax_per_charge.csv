@@ -1,0 +1,6 @@
+model,charge_label,charge,n_structures,n_failed,n_bfgs_unconverged,n_dft_excluded,n_candidates,mlip_ground_state,dft_ground_state,ground_state_hit,rmsd_gs_all_A,rmsd_gs_local_A,spearman_rho,spearman_p,mlip_gs_minus_dft_gs_relative_energy_eV,diag_min_rmsd_same_distortion_A,diag_min_rmsd_distortion
+MACELES-Q-categorical-seed43,mi3,-3,13,0,1,0,12,D_-20,D_0,False,0.04374411802,0.05889316358,-0.4125874126,0.1825639786,0.00210154,0.02671359365,D_-20
+MACELES-Q-categorical-seed43,mi2,-2,13,0,0,0,13,D_30,D_10,False,0.02667982618,0.03576821963,0.7362637363,0.004107709361,0.00010942,0.0218890835,D_-10
+MACELES-Q-categorical-seed43,mi1,-1,13,0,0,0,13,D_-30,D_-50,False,0.0317726492,0.04380834934,0.5274725275,0.06395489148,4.64e-05,0.02761489631,D_-30
+MACELES-Q-categorical-seed43,neu,0,13,0,1,0,12,D_-30,D_-40,False,0.3301157377,0.7473107134,0.6503496503,0.02203419093,0.00016837,0.02403247231,D_50
+MACELES-Q-categorical-seed43,pl1,1,13,0,1,1,12,D_-20,D_-20,True,0.3330430621,0.7557184295,0.6713286713,0.01683145619,0,0.02476238375,D_60

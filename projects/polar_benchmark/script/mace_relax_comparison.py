@@ -62,6 +62,7 @@ DEFAULT_DATA_ROOT = PROJECT_ROOT / "data/1_FM_benchmark/V_Sb1/DFT_PBE"
 DEFAULT_MODEL_PATH = PROJECT_ROOT / "model/mace-mh-1.model"
 DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "results"
 CHARGE_VALUES = {"mi3": -3, "mi2": -2, "mi1": -1, "neu": 0, "pl1": 1}
+SPIN_MULTIPLICITY = {-3: 1, -2: 2, -1: 1, 0: 2, 1: 1}
 DEFAULT_DISTORTIONS = tuple(
     f"D_{d}" for d in [-60, -50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50, 60]
 )
@@ -103,7 +104,7 @@ def build_calculator(spec: str, device: str, dtype: str, head: str | None, dispe
     try:
         import torch
         from ase.calculators.mixing import SumCalculator
-        from mace.calculators import mace_mp
+        from mace.calculators import MACECalculator, mace_mp
     except ImportError as exc:
         raise RuntimeError(
             "This script needs torch, mace-torch, ase, numpy, scipy and pandas "
@@ -115,9 +116,25 @@ def build_calculator(spec: str, device: str, dtype: str, head: str | None, dispe
             from mace.calculators import mace_polar
         except ImportError as exc:
             raise RuntimeError("This mace-torch version has no mace_polar().") from exc
-        calc = mace_polar(model=spec[len(POLAR_PREFIX) :], device=device, default_dtype=dtype)
+        calc = mace_polar(
+            model=spec[len(POLAR_PREFIX) :],
+            device=device,
+            default_dtype=dtype,
+            pbc_handling="pbc",
+        )
     else:
-        calc = mace_mp(model=spec, device=device, default_dtype=dtype, head=head)
+        model_path = Path(spec).expanduser()
+        if model_path.is_file():
+            # Local model artifacts include MACE-LES and fine-tuned checkpoints;
+            # mace_mp() is intended for its named foundation-model presets.
+            calc = MACECalculator(
+                model_paths=str(model_path),
+                device=device,
+                default_dtype=dtype,
+                head=head,
+            )
+        else:
+            calc = mace_mp(model=spec, device=device, default_dtype=dtype, head=head)
 
     available = list(getattr(calc, "available_heads", []) or [])
     if head is not None and spec.startswith(POLAR_PREFIX):
@@ -186,7 +203,17 @@ def relax_one(
 
     atoms = read(poscar, format="vasp")
     if args.set_total_charge:
-        atoms.info["total_charge"] = charge
+        spin = SPIN_MULTIPLICITY[charge]
+        # The C1/C2 checkpoints use different MACE key specifications, and
+        # PolarMACE reads the short `charge`/`spin` aliases. Set both canonical
+        # and short names so each checkpoint receives the intended state.
+        atoms.info.update(
+            total_charge=charge,
+            charge=charge,
+            total_spin=spin,
+            spin=spin,
+            external_field=[0.0, 0.0, 0.0],
+        )
     atoms.calc = calc
     optimizer = BFGS(atoms, logfile=None)
     converged = bool(optimizer.run(fmax=args.fmax, steps=args.steps))
@@ -237,6 +264,7 @@ def evaluate_structure(calc, model_name, charge_label, distortion_dir, args, rel
         "model": model_name,
         "charge_label": charge_label,
         "charge": charge,
+        "total_spin": SPIN_MULTIPLICITY[charge],
         "distortion": distortion,
         "error": "",
     }
@@ -383,6 +411,12 @@ def write_metadata(args, model_specs, path: Path) -> None:
             key: _cell(value) if isinstance(value, Path) else value
             for key, value in vars(args).items()
         },
+        "spin_multiplicity_by_charge": {str(q): s for q, s in SPIN_MULTIPLICITY.items()},
+        "calculator_charge_spin_aliases": {
+            "total_charge": "atoms.info[total_charge] and atoms.info[charge]",
+            "total_spin": "atoms.info[total_spin] and atoms.info[spin]",
+            "external_field": [0.0, 0.0, 0.0],
+        },
     }
     path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
 
@@ -497,7 +531,7 @@ def main(argv: list[str] | None = None) -> None:
         summaries.append(summary)
 
     processed = args.output_dir / "processed"
-    write_rows(rows, processed / "relax_per_structure.csv", PER_STRUCTURE_COLUMNS)
+    write_rows(rows, processed / "relax_per_structure.csv", [*PER_STRUCTURE_COLUMNS, "total_spin"])
     write_rows(summaries, processed / "relax_per_charge.csv", PER_CHARGE_COLUMNS)
     write_metadata(args, model_specs, processed / "relax_run_metadata.json")
     LOGGER.info(

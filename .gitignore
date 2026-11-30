@@ -23,6 +23,9 @@ outputs/
 *.onnx
 *.traj
 *.xyz
+*.extxyz
+*_train.txt
+*_debug.log
 *.zip
 *.tar
 *.tar.gz

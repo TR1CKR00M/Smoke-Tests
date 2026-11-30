@@ -1,0 +1,257 @@
+{
+  "figure_semantics": {
+    "c1_primary": "Same primary held-out split and seed 42 for MACE-Q, MACE-LES-Q, and fine-tuned MACE-POLAR.",
+    "c1_split_sensitivity": "Primary and split2 categorical results; each has two seeds and sample-SD bands.",
+    "c2_transfer": "Continuous-Q LOCO fixed-cell evaluation; two seeds; joint Q/spin transfer.",
+    "coverage": "Charge-resolved 350-row model \u00d7 charge \u00d7 task evidence matrix; complete/partial are scope-limited.",
+    "mh1_profile": "PBE-head model relaxation energies vs PBE+D3 references; independently zeroed per charge; one unconverged DFT point omitted."
+  },
+  "generated_date": "2026-11-25",
+  "model_checkpoints": [
+    {
+      "name": "MACE-MH-1",
+      "path": "projects/polar_benchmark/model/mace-mh-1.model",
+      "sha256": "a522eb7f59c7879963d41586528f4980baf33e086c94aa92e3eafdeccad3be47"
+    },
+    {
+      "name": "MACE-POLAR fine-tuned seed42",
+      "path": "review/charged_defect_campaign_20261120/results/c1_polar_seed42/polarmace_ft_seed42.model",
+      "sha256": "e46dbab0dee7d28d68bf7067c92bce4e8f01556f50e9d04a72f7f8a58ce82a4c"
+    }
+  ],
+  "render_scripts": [
+    {
+      "path": "review/charged_defect_campaign_20261120/build_yile_coverage_matrix.py",
+      "sha256": "f8a1894e99662b3e4326146ef129c11be792fbbac92b1264c55b40e20f9ce17e",
+      "size_bytes": 9646
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/plot_yile_fig1_mh1_profiles.py",
+      "sha256": "eaea0a09e9b11c9174682326737b947e5c2efbb859d8a498b072bd47ef75fb94",
+      "size_bytes": 8031
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/plot_c1_static_benchmark.py",
+      "sha256": "bb00f54e13b63de0d843868b26ca3e2901559ca4a9abd14dc9aa804b3b2664d8",
+      "size_bytes": 6585
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/plot_c1_three_model_primary.py",
+      "sha256": "e2362cf70c9ec9cad9066df38457e6965f317eebcde3aa982a507a9813088e4f",
+      "size_bytes": 4893
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/plot_c2_publication_figure.py",
+      "sha256": "75ceeb549bb0a6a40c61d2692921d6884f956fdea90a4d1befd8b9ffaad04aeb",
+      "size_bytes": 4880
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/build_yile_fig1_complete_matrix.py",
+      "sha256": "b64189f4f8aa3054225b4c59467f7bd166482ea63b5f1e6c82bea54273a3ae49",
+      "size_bytes": 12990
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/plot_yile_fig1_complete_matrix.py",
+      "sha256": "a5542b6c17edb8d6a1a17a4503372a4eb4a198b065dd76870bd381831b273377",
+      "size_bytes": 11107
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/write_figure_manifest.py",
+      "sha256": "ef4736f33247a8afde0ba60384d4a993c633ae1c0394a7333bc4d4eece9549c4",
+      "size_bytes": 3984
+    }
+  ],
+  "rendered_assets": [
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/c1_static_benchmark.caption.md",
+      "sha256": "1badcee9c8a40e4f134039265300f62c4063c12d8a20c3020d305c2a92ce3941",
+      "size_bytes": 727
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/c1_static_benchmark.pdf",
+      "sha256": "6b106810546b576fde28ee6e0fdc8181d6039927d9b97b97c416ce75ab1b6801",
+      "size_bytes": 64891
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/c1_static_benchmark.png",
+      "sha256": "d8bb8b5f1acde599fbb075aefaf95e4223b68b50f5460e0a675a732c6c908fb9",
+      "size_bytes": 587011
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/c1_static_benchmark.svg",
+      "sha256": "c3549d5105285db6442792d395b0f6498d26649138cd682b31bce79aab4cf0fe",
+      "size_bytes": 77044
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/c1_three_model_primary_seed42.caption.md",
+      "sha256": "4aab133a6c5eb88383f0e8f2479e694133d51596109860057560395880c56dfd",
+      "size_bytes": 673
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/c1_three_model_primary_seed42.pdf",
+      "sha256": "b8e83e5619e01f247191ad95dbbad5781a098b51f679b316712cc6d2ee96e604",
+      "size_bytes": 62723
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/c1_three_model_primary_seed42.png",
+      "sha256": "4a8e6cf9cf0afd6f898cb5300e9f7c2d6022c9d9152ff273a97916eaf70fd59c",
+      "size_bytes": 483542
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/c1_three_model_primary_seed42.svg",
+      "sha256": "d504847acd15e120587815ae6dfad39e9b0dd44ff6d469eeb0bd0d7a8d8d6220",
+      "size_bytes": 66989
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/c2_charge_transfer_summary.caption.md",
+      "sha256": "35b4a79b069925b426c15246441a5a0bc46fb0c9da24563ad2c3b02cf82bde2c",
+      "size_bytes": 659
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/c2_charge_transfer_summary.pdf",
+      "sha256": "63934fb3278abf3f11adee704d0aaf355df474d5d71ab56b9b797e1ca77d9e09",
+      "size_bytes": 61506
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/c2_charge_transfer_summary.png",
+      "sha256": "d788568c11a7e87a2fcbd235bc80fb994e382bc6e3bc02f8697bc0cfbbe0fe6b",
+      "size_bytes": 442783
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/c2_charge_transfer_summary.svg",
+      "sha256": "3b45984a1def203c2b4b047f146e389a60680b2d9ffa52b5181cff3ff57f68bd",
+      "size_bytes": 58376
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/figure_manifest.json",
+      "sha256": "838454331388f6c02bbc0b0001deb2b872a3603f615aeb2bd860bf9f56dcfd01",
+      "size_bytes": 11282
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/yile_fig1_complete_all_models.caption.md",
+      "sha256": "4582eac4cf46380c783e5c86687e6ff8ebcbdc6b8c415600511a84badb050028",
+      "size_bytes": 985
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/yile_fig1_complete_all_models.pdf",
+      "sha256": "c2d8b8526d154f5569fa1d0fbbb81bb200c74c8158c912ab4d735c266c1a2062",
+      "size_bytes": 179013
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/yile_fig1_complete_all_models.png",
+      "sha256": "c0830f52e7dd02f562f71758647a17ac8f4b5091862cbbee0175e56062769ba2",
+      "size_bytes": 2241598
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/yile_fig1_complete_all_models.svg",
+      "sha256": "d424d39c0c6b17a347540383d5638088a8b8b40808363abc4f1706541195015e",
+      "size_bytes": 668586
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/yile_fig1_coverage.caption.md",
+      "sha256": "f8999c45f839c4fe13a9261e2587e841d683cda7191eecee7852469be83dafb9",
+      "size_bytes": 873
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/yile_fig1_coverage.pdf",
+      "sha256": "642d087c079625e10b6db70aa1449abd932b0bc704040d99ffeb6c833808fa4e",
+      "size_bytes": 25225
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/yile_fig1_coverage.png",
+      "sha256": "53d1a68070d4e510d6ca14a194587b19151b704ad21096ade73cf234c531fd2d",
+      "size_bytes": 649593
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/yile_fig1_coverage.svg",
+      "sha256": "37f29bcb2e5bd1ff8255946bf8eb0fef410607a180ad240f2dbe90bd4d01621c",
+      "size_bytes": 75462
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/yile_fig1_mh1_dft_profile.caption.md",
+      "sha256": "d6da3ce8860b88bf258565de56376591b0fd768dd891a6ce97133d0d33198779",
+      "size_bytes": 960
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/yile_fig1_mh1_dft_profile.pdf",
+      "sha256": "d963cbce2d246a70d0fdff305f56d511338a1330a30677f89179f8f918a3fe21",
+      "size_bytes": 75597
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/yile_fig1_mh1_dft_profile.png",
+      "sha256": "1d9782abd21b103da1f24c1b003a6afb8b9fd0d427cb35aa6322c96dca5bdb98",
+      "size_bytes": 624749
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/yile_fig1_mh1_dft_profile.svg",
+      "sha256": "36dd844a828ec24f817be9f6700af007a58e1bf98e658fbe29358c580348db2b",
+      "size_bytes": 110300
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/figures/yile_fig1_mh1_dft_profile_data.csv",
+      "sha256": "2974141cacb88d6b01152345786bbf804b8342a8e997384e728dacc79bd4afff",
+      "size_bytes": 12853
+    }
+  ],
+  "software": {
+    "matplotlib": "3.8.2",
+    "platform": "macOS-14.2.1-arm64-arm-64bit",
+    "plot_atlas_python": "/Users/alina/Documents/Codex/plot_library/.venv/bin/python",
+    "plot_atlas_source": "/Users/alina/Documents/Codex/plot_library_recovered/src/plot_atlas",
+    "python": "3.11.0"
+  },
+  "source_files": [
+    {
+      "path": "projects/polar_benchmark/results/processed/relax_per_structure.csv",
+      "sha256": "fa8c47b29f94b81ddcc11fb88603c25d268f4f131ebef2ada8312ac9284d7149",
+      "size_bytes": 21432
+    },
+    {
+      "path": "projects/polar_benchmark/results/processed/relax_per_charge.csv",
+      "sha256": "b80b8ad68621630ccd349aac5399a9cc0a583f691110201ba8f893788f41f840",
+      "size_bytes": 941
+    },
+    {
+      "path": "projects/polar_benchmark/results/processed/relax_run_metadata.json",
+      "sha256": "60fc969aabf56e8f2d9ef420256165e6a2b9668b1f7a4d6ca84155c70bf66b1d",
+      "size_bytes": 1297
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/results/c1_split_audit/c1_split_metrics.csv",
+      "sha256": "eca42ce7a7753914b21355939cd762afe77b17b881a040069c05be3da6b50b41",
+      "size_bytes": 11863
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/results/c1_polar_seed42/heldout/metrics.json",
+      "sha256": "dcaf7324b08335584fbae0b83901fe4db30349cbf79b82d3a3563b27a0401b7f",
+      "size_bytes": 8570
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/results/c1_charge_transfer/summary/charge_transfer_metrics.csv",
+      "sha256": "dad3e94e26cf56283de508d3483b46f5be62ae5dd853c6b58e65ac04490f2008",
+      "size_bytes": 7317
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/YILE_FIG1_FULL_COVERAGE.tsv",
+      "sha256": "a9229535e3cc79ce5ce95f155cb9fe40f92e748c0874973135330d4ddb86c04e",
+      "size_bytes": 93401
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/yile_fig1_relax_20261125_r01/tables/YILE_FIG1_COMPLETE_POINT_MATRIX.csv",
+      "sha256": "6b7659f0144b758a37928efb527e3ddc9d87239b03acbc81b64e64e5e8f83658",
+      "size_bytes": 657893
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/yile_fig1_relax_20261125_r01/tables/YILE_FIG1_COMPLETE_POINT_COVERAGE.tsv",
+      "sha256": "99cdc05cde6e6515c42b310e785de91cebe348db6f525376ab5909a1a369a8b6",
+      "size_bytes": 276417
+    },
+    {
+      "path": "review/charged_defect_campaign_20261120/yile_fig1_relax_20261125_r01/tables/YILE_FIG1_COMPLETE_MATRIX_SUMMARY.json",
+      "sha256": "8b900819c8ba1369223b7d7ebce5f50fa7a193c8ba1ae3c09c7abff1a4af37cb",
+      "size_bytes": 1108
+    }
+  ],
+  "title": "Charged-defect Figure 1 coverage and result figures",
+  "workspace_relative_root": "review/charged_defect_campaign_20261120"
+}

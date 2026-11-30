@@ -1,0 +1,6 @@
+model,charge_label,charge,n_structures,n_failed,n_bfgs_unconverged,n_dft_excluded,n_candidates,mlip_ground_state,dft_ground_state,ground_state_hit,rmsd_gs_all_A,rmsd_gs_local_A,spearman_rho,spearman_p,mlip_gs_minus_dft_gs_relative_energy_eV,diag_min_rmsd_same_distortion_A,diag_min_rmsd_distortion
+MACE-POLAR-1-M-C1-finetuned-seed42,mi3,-3,13,0,1,0,12,D_-30,D_0,False,0.05826122885,0.08248428447,-0.5314685315,0.07536233505,0.00191956,0.038190677,D_10
+MACE-POLAR-1-M-C1-finetuned-seed42,mi2,-2,13,0,0,0,13,D_-60,D_10,False,0.2108887361,0.4445948225,0.3846153846,0.19441292,0.10829797,0.02365660754,D_0
+MACE-POLAR-1-M-C1-finetuned-seed42,mi1,-1,13,0,0,0,13,D_-20,D_-50,False,0.03651799567,0.04941165368,0.5274725275,0.06395489148,0.7918263,0.03417862178,D_-30
+MACE-POLAR-1-M-C1-finetuned-seed42,neu,0,13,0,1,0,12,D_-20,D_-40,False,0.3267369346,0.7561705288,0.6853146853,0.01390596881,0.0023905,0.03458268939,D_50
+MACE-POLAR-1-M-C1-finetuned-seed42,pl1,1,13,0,1,1,12,D_-30,D_-20,False,0.3338597604,0.770973199,0.8321678322,0.0007854416779,0.00062244,0.03424051859,D_10

@@ -1,0 +1,32 @@
+{
+  "expected_records_from_frozen_rosters": 1340,
+  "files": {
+    "coverage_matrix": "YILE_FIG1_COMPLETE_POINT_COVERAGE.tsv",
+    "point_matrix": "YILE_FIG1_COMPLETE_POINT_MATRIX.csv"
+  },
+  "missing_records_from_frozen_rosters": 0,
+  "note": "Every upstream and Rockfish attempted point is retained. Failed relaxations remain explicit rows; Rattled is retained in tables but not plotted against the bond-distortion axis.",
+  "rockfish_expected_point_cells": 871,
+  "rockfish_frozen_roster_models": 29,
+  "rockfish_missing_extra_point_cells": [
+    0,
+    0
+  ],
+  "rockfish_rows": 871,
+  "schema": "YILE_FIG1_COMPLETE_POINT_MATRIX_v1",
+  "source_rows_by_status": {
+    "attempted_relaxation_not_converged_no_profile_energy": 62,
+    "relaxation_converged": 809,
+    "reported_source_point": 469
+  },
+  "total_rows": 1340,
+  "unique_model_source_pairs": 36,
+  "unique_source_model_charge_distortion_keys": 1340,
+  "upstream_expected_point_cells": 469,
+  "upstream_missing_extra_point_cells": [
+    0,
+    0
+  ],
+  "upstream_rows": 469,
+  "upstream_yile_commit": "fe3ca5115e28c34ae2a380be7f7830547bf6adb9"
+}

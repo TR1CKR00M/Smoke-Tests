@@ -1,0 +1,828 @@
+{
+  "dataset": "Wang et al. Zenodo 22756145 / V_Sb1 PBE+D3",
+  "raw_root": "/Users/alina/Project/Mentee/Smoke-Tests/projects/polar_benchmark/data/1_FM_benchmark/V_Sb1/DFT_PBE",
+  "split_seed": 20261120,
+  "split_unit": "complete distortion trajectory (one OUTCAR collection)",
+  "max_force_norm_ev_angstrom": 50.0,
+  "excluded_nonconverged_relative_paths": [
+    "pl1/D_-60/OUTCAR_-60"
+  ],
+  "charge_spin_multiplicity": {
+    "-3": 1,
+    "-2": 2,
+    "-1": 1,
+    "0": 2,
+    "1": 1
+  },
+  "charges": {},
+  "frame_counts": {
+    "raw": 3488,
+    "kept": 3469,
+    "filtered_high_force": 19
+  },
+  "read_errors": [],
+  "trajectory_split": {
+    "-3": {
+      "test": [
+        {
+          "distortion": "D_60",
+          "frame_count": 53,
+          "source_records": [
+            {
+              "path": "mi3/D_60/OUTCAR_60",
+              "sha256": "f0b090957ce388f2c73bdb917cb24d1b5174a50096d0ff81f5bac90bf7607971",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "Unperturbed",
+          "frame_count": 26,
+          "source_records": [
+            {
+              "path": "mi3/Unperturbed/OUTCAR_Un",
+              "sha256": "f8b9fba928ea4b5acb20c0e4762096b0cbc78f2ffbcdcc23cec4095c13646567",
+              "status": "read"
+            }
+          ]
+        }
+      ],
+      "valid": [
+        {
+          "distortion": "D_-60",
+          "frame_count": 162,
+          "source_records": [
+            {
+              "path": "mi3/D_-60/OUTCAR_-60",
+              "sha256": "2a9e3c2e7796c6590930699e06382e3b6248fc9d975b0565092b0a17b8829c9b",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_40",
+          "frame_count": 52,
+          "source_records": [
+            {
+              "path": "mi3/D_40/OUTCAR_40",
+              "sha256": "96019f1a5406e3c4c8de23153c7bb05ead96f58aca503afff5f3399fab8e9b23",
+              "status": "read"
+            }
+          ]
+        }
+      ],
+      "train": [
+        {
+          "distortion": "D_-20",
+          "frame_count": 41,
+          "source_records": [
+            {
+              "path": "mi3/D_-20/OUTCAR_-20",
+              "sha256": "6232f123fc7a44b2c809a7359d0da9371aeac584593e0d945968f0eea12e71f5",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "Rattled",
+          "frame_count": 56,
+          "source_records": [
+            {
+              "path": "mi3/Rattled/OUTCAR_Ra",
+              "sha256": "6ceb82dc2b7a2660c63cd27e19820ae7cb0286c6edb765fe5c08de0b45b804e2",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-10",
+          "frame_count": 39,
+          "source_records": [
+            {
+              "path": "mi3/D_-10/OUTCAR_-10",
+              "sha256": "7d82f7b8974d2619e4fa969d22b1f72fca735e560c48a678a84b2ab05af8eb8c",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_50",
+          "frame_count": 57,
+          "source_records": [
+            {
+              "path": "mi3/D_50/OUTCAR_50",
+              "sha256": "39847889ffdcaf0c8e83d084ba122b4a1cfa45468126fa2604f47af114aa2045",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-30",
+          "frame_count": 44,
+          "source_records": [
+            {
+              "path": "mi3/D_-30/OUTCAR_-30",
+              "sha256": "91f16ae7795da52021fa7c2bb2ab2745be4afc1721adaf6e368bac122fbb0bf4",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-40",
+          "frame_count": 49,
+          "source_records": [
+            {
+              "path": "mi3/D_-40/OUTCAR_-40",
+              "sha256": "aac063d4a1cc4530ce1191da68df9a236439331fe061977b4b95ae6250380783",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-50",
+          "frame_count": 47,
+          "source_records": [
+            {
+              "path": "mi3/D_-50/OUTCAR_-50",
+              "sha256": "043734ecba4b58448d6c807f875639d8f500cc37f8e4d08f5d0acce98e19a4ff",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_0",
+          "frame_count": 53,
+          "source_records": [
+            {
+              "path": "mi3/D_0/OUTCAR_0",
+              "sha256": "49ac6005dfd5538c24742dc04d9ba28a8be1a102049cfd0f6d00ae0fb999c1e0",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_20",
+          "frame_count": 51,
+          "source_records": [
+            {
+              "path": "mi3/D_20/OUTCAR_20",
+              "sha256": "3e0ca10dd01bc9c1c395d4f0b433259860dc12db9acdfb43e405d09f7b3ef246",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_30",
+          "frame_count": 53,
+          "source_records": [
+            {
+              "path": "mi3/D_30/OUTCAR_30",
+              "sha256": "8d88f9601f2ed4217ecbb1b2b7ae049fdf388cd5278610df82f18efaf4c9d474",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_10",
+          "frame_count": 43,
+          "source_records": [
+            {
+              "path": "mi3/D_10/OUTCAR_10",
+              "sha256": "27cd08fdbdbc53be3f2bdfb60d4cb3d9c49a4be434da2c1c157bd71e14e55d5f",
+              "status": "read"
+            }
+          ]
+        }
+      ]
+    },
+    "-2": {
+      "test": [
+        {
+          "distortion": "D_-40",
+          "frame_count": 68,
+          "source_records": [
+            {
+              "path": "mi2/D_-40/OUTCAR_-40",
+              "sha256": "97ddc383bb754ddf80fe68a984c86cb2bf994a948b01c37142ea88df2cfb8ccf",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-20",
+          "frame_count": 49,
+          "source_records": [
+            {
+              "path": "mi2/D_-20/OUTCAR_-20",
+              "sha256": "d5df11a0768564df1a17688431d064e5e6379c8aa7f5c8c6c3c9cb3e479dbdc4",
+              "status": "read"
+            }
+          ]
+        }
+      ],
+      "valid": [
+        {
+          "distortion": "D_40",
+          "frame_count": 42,
+          "source_records": [
+            {
+              "path": "mi2/D_40/OUTCAR_40",
+              "sha256": "86ff89c29056dd6e0ca2c64ea627f4ae36b5f130463f1fa1cd3de248d8851720",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_60",
+          "frame_count": 43,
+          "source_records": [
+            {
+              "path": "mi2/D_60/OUTCAR_60",
+              "sha256": "09e0585cacd6f1a9f057a80732e7de073bb0a6d183d672ae7862cdc62995c50b",
+              "status": "read"
+            }
+          ]
+        }
+      ],
+      "train": [
+        {
+          "distortion": "D_0",
+          "frame_count": 35,
+          "source_records": [
+            {
+              "path": "mi2/D_0/OUTCAR_0",
+              "sha256": "7880da4c06809b31f5286fc8e7067b20ad1fecdf468802a6543401ed0df18f93",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_30",
+          "frame_count": 41,
+          "source_records": [
+            {
+              "path": "mi2/D_30/OUTCAR_30",
+              "sha256": "b3b72db5f73d475c72871c7644b83e95391f1b3b60a1ea441b364d46af19001f",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-10",
+          "frame_count": 37,
+          "source_records": [
+            {
+              "path": "mi2/D_-10/OUTCAR_-10",
+              "sha256": "0588c6fd6025257a707026010384b3fe63b7cf4bd9591c0bd2847afd8b839f7c",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-50",
+          "frame_count": 51,
+          "source_records": [
+            {
+              "path": "mi2/D_-50/OUTCAR_-50",
+              "sha256": "e96aba4911d5a9e5bedecbb48c5c9ee366525f1848da2d45ad4451d5c3c27851",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_20",
+          "frame_count": 41,
+          "source_records": [
+            {
+              "path": "mi2/D_20/OUTCAR_20",
+              "sha256": "c1b282dda6b7081b352bc7b3bf43a2e5b430891fb89478c9dca7d71aed09fec0",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-30",
+          "frame_count": 65,
+          "source_records": [
+            {
+              "path": "mi2/D_-30/OUTCAR_-30",
+              "sha256": "82e6c2a7aa51f4adfd9128b21bfdeb597a73a65095b14bc9407d37308ca9b92f",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_50",
+          "frame_count": 41,
+          "source_records": [
+            {
+              "path": "mi2/D_50/OUTCAR_50",
+              "sha256": "2ab511d4b43350a372d04d4d46952d93258991f1d07e5120f116a2cc597a0bc5",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-60",
+          "frame_count": 49,
+          "source_records": [
+            {
+              "path": "mi2/D_-60/OUTCAR_-60",
+              "sha256": "7db0972875bb16d3cc8efd554f9bb6826ba4a3e55d8c3fad39ea204122289b67",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_10",
+          "frame_count": 39,
+          "source_records": [
+            {
+              "path": "mi2/D_10/OUTCAR_10",
+              "sha256": "af80272417a5b9788eb7d76596cabad7f145a80d9232511b51bd7f511e0d0877",
+              "status": "read"
+            }
+          ]
+        }
+      ]
+    },
+    "-1": {
+      "test": [
+        {
+          "distortion": "D_20",
+          "frame_count": 43,
+          "source_records": [
+            {
+              "path": "mi1/D_20/OUTCAR_20",
+              "sha256": "53cf13b398cacdad439b5e738d7c0cc56bb8b714d4e94145222a3f597626fc0d",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_10",
+          "frame_count": 43,
+          "source_records": [
+            {
+              "path": "mi1/D_10/OUTCAR_10",
+              "sha256": "59b34012664f54be6e022ab31177472eac2344d53c4eda0a7f2e457169a6fcc7",
+              "status": "read"
+            }
+          ]
+        }
+      ],
+      "valid": [
+        {
+          "distortion": "D_-40",
+          "frame_count": 40,
+          "source_records": [
+            {
+              "path": "mi1/D_-40/OUTCAR_-40",
+              "sha256": "3035bdaac50e34cdb26a447539963d425779e759207dfd854e19fa7e7501cdf4",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-20",
+          "frame_count": 37,
+          "source_records": [
+            {
+              "path": "mi1/D_-20/OUTCAR_-20",
+              "sha256": "4b9aeb894d6f59550603cb6a11a812a758c5a88048b80c7852af0b72d2b9790f",
+              "status": "read"
+            }
+          ]
+        }
+      ],
+      "train": [
+        {
+          "distortion": "D_-50",
+          "frame_count": 50,
+          "source_records": [
+            {
+              "path": "mi1/D_-50/OUTCAR_-50",
+              "sha256": "cf82923e32b2c37e9212a8d8241154753c4a57ff9b353f4c99eb62bf66f6cb53",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-10",
+          "frame_count": 39,
+          "source_records": [
+            {
+              "path": "mi1/D_-10/OUTCAR_-10",
+              "sha256": "de0598264fa1862c5b4a8d67e3de3e87ef1afd84c1ab964014c797d56a5e00c4",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-30",
+          "frame_count": 39,
+          "source_records": [
+            {
+              "path": "mi1/D_-30/OUTCAR_-30",
+              "sha256": "97efe514c250a9d9ae7f3a0c4253cbaa52c478ac3437635790c9075bb9debf8f",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_60",
+          "frame_count": 47,
+          "source_records": [
+            {
+              "path": "mi1/D_60/OUTCAR_60",
+              "sha256": "643eefdfdce14aa04e0d4c0723bd4a0ee68f0e669d4616a742b863c9965e260b",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_50",
+          "frame_count": 43,
+          "source_records": [
+            {
+              "path": "mi1/D_50/OUTCAR_50",
+              "sha256": "5657f8533d9ca4f7273213b4297c51c9632b23967fc3b9d24e3ce499c7999711",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_40",
+          "frame_count": 45,
+          "source_records": [
+            {
+              "path": "mi1/D_40/OUTCAR_40",
+              "sha256": "971b149556bf0692504256f5584f54e71f036d732a80baeed5b92666e03a3b03",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-60",
+          "frame_count": 58,
+          "source_records": [
+            {
+              "path": "mi1/D_-60/OUTCAR_-60",
+              "sha256": "02337f3293c6182571cdd647aa6c137704ef66bd11d70d201535569ccc714b64",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_0",
+          "frame_count": 48,
+          "source_records": [
+            {
+              "path": "mi1/D_0/OUTCAR_0",
+              "sha256": "efd56b17995a1231f029bd3081f74065dbdee0babc4acbd31904b476b2bf3d6e",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_30",
+          "frame_count": 47,
+          "source_records": [
+            {
+              "path": "mi1/D_30/OUTCAR_30",
+              "sha256": "dc9dd3ef4a95c97a7560edb5ce60f992995793dc89051cf67abc8f600db60ca2",
+              "status": "read"
+            }
+          ]
+        }
+      ]
+    },
+    "0": {
+      "test": [
+        {
+          "distortion": "D_50",
+          "frame_count": 42,
+          "source_records": [
+            {
+              "path": "neu/D_50/OUTCAR_50",
+              "sha256": "7e1c5ac4c8b82b3e7bc2c63eee67fb41254e519f4e35d6646544310008b923a3",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-40",
+          "frame_count": 85,
+          "source_records": [
+            {
+              "path": "neu/D_-40/OUTCAR_-40",
+              "sha256": "6a8d0abd659c3eae663c998939057f491e18c2aa3bc63372cedf77fa3794b836",
+              "status": "read"
+            }
+          ]
+        }
+      ],
+      "valid": [
+        {
+          "distortion": "D_-20",
+          "frame_count": 97,
+          "source_records": [
+            {
+              "path": "neu/D_-20/OUTCAR_-20",
+              "sha256": "0578928f269f5aa7a4d7cb8ef16743a851f194b052b48fc9fef1d75daa3ee2f4",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-30",
+          "frame_count": 81,
+          "source_records": [
+            {
+              "path": "neu/D_-30/OUTCAR_-30",
+              "sha256": "c913dddadc9e4463a5412640c6d469bed4e06b602efc4ef8382fe6a60f8ae1b2",
+              "status": "read"
+            }
+          ]
+        }
+      ],
+      "train": [
+        {
+          "distortion": "D_20",
+          "frame_count": 52,
+          "source_records": [
+            {
+              "path": "neu/D_20/OUTCAR_20",
+              "sha256": "b008863ba0e33ac31b40672178c3795b30f48ce8260d34b6fe83bf936fdb572c",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_30",
+          "frame_count": 65,
+          "source_records": [
+            {
+              "path": "neu/D_30/OUTCAR_30",
+              "sha256": "01c8b4096cba126f6258285305d5af442bf53de55945782e3f1480042568b45d",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-50",
+          "frame_count": 47,
+          "source_records": [
+            {
+              "path": "neu/D_-50/OUTCAR_-50",
+              "sha256": "0c72e5f372abc0e4df7c9f6235fdc30a4aac48dfac0b04b3c312842210f4582f",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_40",
+          "frame_count": 44,
+          "source_records": [
+            {
+              "path": "neu/D_40/OUTCAR_40",
+              "sha256": "ff01aef4c9cf123255d5be1d6490cd6971b6538a1ecf71f8665b151621078afa",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-60",
+          "frame_count": 113,
+          "source_records": [
+            {
+              "path": "neu/D_-60/OUTCAR_-60",
+              "sha256": "2facd18c5660f70a6cc4db3ca63f121179d29ace795a97d25dd34959b4cf5046",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_60",
+          "frame_count": 45,
+          "source_records": [
+            {
+              "path": "neu/D_60/OUTCAR_60",
+              "sha256": "29d6d323a8e375cc9bee8e9dd55b58276323286d0a1fe5eb739885335072633b",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-10",
+          "frame_count": 52,
+          "source_records": [
+            {
+              "path": "neu/D_-10/OUTCAR_-10",
+              "sha256": "e128c61b8aa280198ee4ec32a550fbed5e789b940dfe2c8aaf3badcc44934391",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_10",
+          "frame_count": 46,
+          "source_records": [
+            {
+              "path": "neu/D_10/OUTCAR_10",
+              "sha256": "70b521b3e4fc6a051b570cff85d81c957f24729adb8e0c577d28b736200ebcb2",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_0",
+          "frame_count": 40,
+          "source_records": [
+            {
+              "path": "neu/D_0/OUTCAR_0",
+              "sha256": "e1d715af2aa5420d14808a811b3f9b727fb195df71473de0bcd2003b32f5bad5",
+              "status": "read"
+            }
+          ]
+        }
+      ]
+    },
+    "1": {
+      "test": [
+        {
+          "distortion": "D_-30",
+          "frame_count": 53,
+          "source_records": [
+            {
+              "path": "pl1/D_-30/OUTCAR_-30",
+              "sha256": "3098cd1924b451a2f5b8f44c3754c15f9e73b044f5d75e30b7281cca8d5fcf4d",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-20",
+          "frame_count": 61,
+          "source_records": [
+            {
+              "path": "pl1/D_-20/OUTCAR_-20",
+              "sha256": "3be1daa0800281469e44cc841f7e7e365caec02481085965abe8ceb7e0ccb430",
+              "status": "read"
+            }
+          ]
+        }
+      ],
+      "valid": [
+        {
+          "distortion": "D_30",
+          "frame_count": 74,
+          "source_records": [
+            {
+              "path": "pl1/D_30/OUTCAR_30",
+              "sha256": "3d0d0d1922d0919ca5b5b0f90b0c2b7ed187be6d67bd58bb110bde36c4b724ac",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-40",
+          "frame_count": 57,
+          "source_records": [
+            {
+              "path": "pl1/D_-40/OUTCAR_-40",
+              "sha256": "5187babb7750578555c57a1f817760600d986e32dc100dccde02366e7695e0e8",
+              "status": "read"
+            }
+          ]
+        }
+      ],
+      "train": [
+        {
+          "distortion": "D_40",
+          "frame_count": 47,
+          "source_records": [
+            {
+              "path": "pl1/D_40/OUTCAR_40",
+              "sha256": "23705eb89808bfd79adabe198c6b5bd753b3127e9876d08fb95de0a9041ff86d",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_60",
+          "frame_count": 52,
+          "source_records": [
+            {
+              "path": "pl1/D_60/OUTCAR_60",
+              "sha256": "747071a00b3131d9a8447e7baf78ee95c391238858d2a179a7bc15b0e5b90cd8",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-10",
+          "frame_count": 45,
+          "source_records": [
+            {
+              "path": "pl1/D_-10/OUTCAR_-10",
+              "sha256": "a9bc6461cbdd111a7ea63f4be3e1f7666872eeda5599d81521096a0b5a387081",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_0",
+          "frame_count": 53,
+          "source_records": [
+            {
+              "path": "pl1/D_0/OUTCAR_0",
+              "sha256": "dfb2b22a9cbbd289f3823ff41e1f02f36e20dee020ef9d8545543af64b2fb293",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_50",
+          "frame_count": 50,
+          "source_records": [
+            {
+              "path": "pl1/D_50/OUTCAR_50",
+              "sha256": "770fba8d55e9224e47c162a8e5b15c7e1124282067c9f0571c3dddea722aaa29",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_-50",
+          "frame_count": 57,
+          "source_records": [
+            {
+              "path": "pl1/D_-50/OUTCAR_-50",
+              "sha256": "e4512bd3e8537b7729ae70e79cdabe2d3136b32c4ce35489d47f4bfcca248c62",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_10",
+          "frame_count": 42,
+          "source_records": [
+            {
+              "path": "pl1/D_10/OUTCAR_10",
+              "sha256": "506eb936838611ce3ad86a0e8ebc2dff6deb100848fc5b6a13d1ad472582ba81",
+              "status": "read"
+            }
+          ]
+        },
+        {
+          "distortion": "D_20",
+          "frame_count": 63,
+          "source_records": [
+            {
+              "path": "pl1/D_20/OUTCAR_20",
+              "sha256": "8d5e1c4ad523e8fdd1c6253114d885f565a89bd3ace700be3667e423c3ed0ac5",
+              "status": "read"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "split_frame_counts": {
+    "train": 2261,
+    "valid": 685,
+    "test": 523
+  },
+  "split_charge_counts": {
+    "train": {
+      "-3": 533,
+      "-2": 399,
+      "-1": 416,
+      "0": 504,
+      "1": 409
+    },
+    "valid": {
+      "-3": 214,
+      "-2": 85,
+      "-1": 77,
+      "0": 178,
+      "1": 131
+    },
+    "test": {
+      "-3": 79,
+      "-2": 117,
+      "-1": 86,
+      "0": 127,
+      "1": 114
+    }
+  },
+  "output_sha256": {
+    "train": "54e42e2bb822ba5baab7abb5b567a4faad8e2cef10951554a3b8cd62c7f3e879",
+    "valid": "db7eac83baa0c5f2159a153d835dbc41c8037e5dee7d3301b6302f253a29f08d",
+    "test": "7a9070f1abe0506ebfa1a0dbc033cda8f8ccec246805ad3ef2a5af85654e6826"
+  },
+  "software": {
+    "numpy": "1.26.4"
+  }
+}
