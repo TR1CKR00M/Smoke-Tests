@@ -130,3 +130,29 @@ Potential figure sequence: (1) current full family comparison; (2) charge × pat
 3. Use pilot results to decide whether the next oracle should be a matched VASP D_-60 rerun, a QE–VASP calibration set, or both.
 4. Only after that gate passes, launch the equal-budget active-learning experiment and matched ablation matrix.
 5. Continue to defect-pair, Born/dielectric, size-transfer, and experiment only when their prerequisites above pass.
+
+## 7. Skipjack smoke and pilot outcome (2026-12-01)
+
+The dedicated directory was created with mode `0700` at `/weka/scratch/jhu/pclancy3/yi/charged_mlip/`. The actual shared WekaFS mount had 5.5 TB free against the 2 TB reserve rule. The ten pre-existing account jobs observed at setup were not modified. Relevant read-only material instructions and assets are under `/home/jhu/ycao73/scratch_pclancy3/yi/Cr-Sb2Te3/`; this is a separate Sb₂Te₃ asset branch. The DFT pilot itself uses the current Sb₂Se₃ C1 `V_Sb(1)` geometry, not Sb₂Te₃.
+
+Skipjack has no VASP installation. Madaline's native QE 7.3.1 binary works with GCC 12.3, OpenMPI 5.0.10, and OpenBLAS 0.3.28. The working one-node launch recipe required 8 CPUs, `ulimit -l unlimited`, `SRUN_CPUS_PER_TASK=2`, and OpenMPI 5 `ob1` over `self,sm,tcp`; this avoids the UCX memlock failure. The MPI/memlock pattern was adapted from Madaline's successful GPAW Skipjack launch files; no custom Madaline QE launcher was found. The earlier failed launches (bad module-init path, Slurm CPU-variable mismatch, and UCX/RDMA memlock error) remain in separate scripts/logs. The 5.85 GB r04 raw output is preserved with SHA256 `1e540bf81a7f93e670acf1711c512026cc8c1ffc28b95f0c1662d9d2f3347a10`.
+
+### Fixed-geometry SCF smoke
+
+QE job `2408247` completed the PWSCF step with exit code 0. It evaluated the exact 59-atom `q=+1, D_-60` input, with 330 electrons, Gamma-only PBE+D3, spin enabled, 60/480 Ry wavefunction/density cutoffs, and the copied `Sb.pbe-n-kjpaw_psl.1.0.0.UPF` and `Se.pbe-n-kjpaw_psl.1.0.0.UPF`. The SCF converged in 21 iterations and returned finite total energy `−14807.69382605 Ry`; the corrected parser validated all 59 finite force vectors. The input SHA256 is `5a083324d28c8a1e0b7a4c9dba463f880266abb3b424fdaa21c1cad30d3a5423`; the QE executable SHA256 is `e32d1bd0e6c797738fb2b9ace9db8b353541e641d90eb06dd925a64c780cef80`.
+
+The initial geometry is deliberately extreme: five Se–Se pairs are shorter than 2.0 Å, the nearest is 1.538 Å, and the maximum per-atom force is 130.77 eV/Å. QE used a different code and UPF pseudopotentials, a Gamma-only grid, and 60/480 Ry cutoffs; the frozen reference is VASP PBE+D3. Therefore this is a valid code-operability/fixed-geometry cross-code smoke only, not a matched energy comparison, a corrected C1 label, or physical validation.
+
+### Five-step relaxation pilot
+
+The corrected fixed-cell BFGS job `2408515` used the same 8-CPU/24-GB/30-minute cap. Three ionic steps completed before Slurm stopped the fourth SCF at the hard time limit (`TIMEOUT`, 00:30:06). The completed energies and QE aggregate total forces were:
+
+| Ionic step | Energy (Ry) | Total force (Ry/Bohr) |
+|---:|---:|---:|
+| 1 | −14807.69382605 | 8.752865 |
+| 2 | −14811.87801673 | 2.368506 |
+| 3 | −14812.88547923 | 1.393502 |
+
+The force and energy trend shows that the first local steps move downhill under this QE setup. The fourth-step energy `−14813.55130692 Ry` is an unconverged SCF snapshot and must not be included. The run did not meet the 0.01 eV/Å ionic convergence threshold and is not a completed relaxation or a VASP comparison. No training labels or frozen manifests were changed. All 13 files listed in `/weka/scratch/jhu/pclancy3/yi/charged_mlip/reports/SHA256SUMS_q1_Dm60_relax5_r03.txt` passed; the full machine-side record is `/weka/scratch/jhu/pclancy3/yi/charged_mlip/reports/q1_Dm60_relax5_r03_run_manifest.json`.
+
+**Interpretation:** the Skipjack DFT executable, UPFs, scheduler allocation, MPI transport, fixed-geometry SCF, force parser, and a bounded ionic step sequence have now been exercised. The pilot does not resolve whether the T2 runaway is a model charge/PME instability, a learned-force/energy inconsistency, or OOD minimization. The next science gate is a matched VASP rerun or a multi-geometry QE–VASP calibration; no QE data should enter the C1 training target before that gate passes.
