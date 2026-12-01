@@ -1,0 +1,14 @@
+{
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "deepmd-kit": "3.2.0",
+    "deepmd-lr": "0.1.0",
+    "nvalchemi-toolkit-ops": "0.5.0",
+    "warp-lang": "1.17.0",
+    "ase": "3.29.0",
+    "e3nn": "0.6.0",
+    "dpdata": "1.1.0",
+    "mpich": "5.0.2"
+  },
+  "status": "Two-seed GPU training, held-out evaluation, Born numerical diagnostics, and 67-start relaxation comparisons completed on Rockfish L40S; optimized ERStream native DPA4C build not evaluated"
+}

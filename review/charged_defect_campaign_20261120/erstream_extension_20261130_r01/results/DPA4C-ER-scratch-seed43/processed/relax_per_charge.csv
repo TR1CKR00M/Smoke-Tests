@@ -1,0 +1,6 @@
+model,charge_label,charge,n_structures,n_failed,n_bfgs_unconverged,n_dft_excluded,n_candidates,mlip_ground_state,dft_ground_state,ground_state_hit,rmsd_gs_all_A,rmsd_gs_local_A,spearman_rho,spearman_p,mlip_gs_minus_dft_gs_relative_energy_eV,diag_min_rmsd_same_distortion_A,diag_min_rmsd_distortion
+DPA4C-ER-scratch-seed43,mi3,-3,15,0,0,0,15,D_-60,Rattled,False,0.2738228969,0.4975266432,-0.5285714286,0.04279728931,1.98283704,0.09133211439,D_20
+DPA4C-ER-scratch-seed43,mi2,-2,13,0,0,0,13,D_-50,D_10,False,0.244790009,0.4427963388,-0.5879120879,0.03458605834,0.10768359,0.07513767021,D_30
+DPA4C-ER-scratch-seed43,mi1,-1,13,0,0,0,13,D_-50,D_-50,True,0.1421814503,0.1815819612,0.3956043956,0.1808891631,0,0.07702100118,D_20
+DPA4C-ER-scratch-seed43,neu,0,13,0,0,0,13,D_-60,D_-40,False,0.3176513126,0.6458129372,0.3681318681,0.2158571806,1.45246937,0.06483620312,D_10
+DPA4C-ER-scratch-seed43,pl1,1,13,0,0,1,12,D_-50,D_-20,False,0.3348452583,0.7087009302,-0.3916083916,0.2080634637,1.53335897,0.1145225082,D_-10

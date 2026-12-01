@@ -1,0 +1,33 @@
+name: mace_er_omat_medium_ft
+model: MACEER
+train_file: data/train.xyz
+valid_file: data/valid.xyz
+energy_key: REF_energy
+forces_key: REF_forces
+E0s: foundation
+foundation_model: /scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/yile_fig1_relax_20261125_r01/models/mace-omat-0-medium.model
+multiheads_finetuning: false
+
+loss: weighted
+energy_weight: 1.0
+forces_weight: 100.0
+stress_weight: 0.0
+batch_size: 4
+valid_batch_size: 4
+max_num_epochs: 100
+patience: 15
+eval_interval: 1
+ema: true
+default_dtype: float64
+save_cpu: true
+
+lr: 0.0001
+lr_arguments:
+  charge_net:
+    type: copy_readouts
+    charge_scale: 0.01
+  reciprocal:
+    alpha: 0.4
+    method: pme
+    mesh_dimensions: [16, 16, 16]
+    spline_order: 6
