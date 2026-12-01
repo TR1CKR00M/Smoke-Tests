@@ -1,0 +1,6 @@
+model,charge_label,charge,n_structures,n_failed,n_bfgs_unconverged,n_dft_excluded,n_candidates,mlip_ground_state,dft_ground_state,ground_state_hit,rmsd_gs_all_A,rmsd_gs_local_A,spearman_rho,spearman_p,mlip_gs_minus_dft_gs_relative_energy_eV,diag_min_rmsd_same_distortion_A,diag_min_rmsd_distortion
+MACE-ER-OMAT-medium-FT-seed43,mi3,-3,15,0,0,0,15,D_-40,Rattled,False,0.2280336408,0.4552911087,-0.1142857143,0.6850657627,0.00211061,0.05063037302,Unperturbed
+MACE-ER-OMAT-medium-FT-seed43,mi2,-2,13,0,0,0,13,D_-60,D_10,False,0.2161994472,0.4549294953,-0.005494505495,0.9857869107,0.10829797,0.03301043421,D_0
+MACE-ER-OMAT-medium-FT-seed43,mi1,-1,13,0,0,0,13,D_-30,D_-50,False,0.04748407124,0.06737927334,0.5989010989,0.03055411417,4.64e-05,0.04515801623,D_-30
+MACE-ER-OMAT-medium-FT-seed43,neu,0,13,0,0,0,13,D_-40,D_-40,True,0.3170549528,0.7168183083,0.3406593407,0.2547064608,0,0.04847093182,D_60
+MACE-ER-OMAT-medium-FT-seed43,pl1,1,13,0,0,1,12,D_-40,D_-20,False,0.3238379363,0.7432887144,0.0979020979,0.762121656,0.00076703,0.07198138827,D_10

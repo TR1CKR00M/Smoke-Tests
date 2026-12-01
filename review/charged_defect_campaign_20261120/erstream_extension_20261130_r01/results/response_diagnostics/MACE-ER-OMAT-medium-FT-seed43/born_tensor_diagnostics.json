@@ -1,0 +1,14 @@
+{
+  "engine": "mace_er.nvalchemi; response_mode=recompute",
+  "error": "Born charges and an external field need a receptive field of one r_max (this model's is 2 x r_max: 2 interaction layers, not all strictly local): the engine's Born tensor takes one VJP of the raw charges per edge, which is exact only when an atom's charge depends on its own edges alone. Use num_interactions=1 or local blocks for layers 2+.",
+  "interpretation": "Born response was refused by the pinned engine because this model's charge head is not one-hop local. This is an engine/model-architecture support limit, not evidence about the physical accuracy of its response.",
+  "model_family": "mace_er",
+  "model_name": "MACE-ER-OMAT-medium-FT-seed43",
+  "model_path": "/scratch16/pclancy3/ycao73/erstream_chargebench_20261130_r01/runs/mace_er_omat_ft_seed43/mace_er_omat_ft_seed43.model",
+  "model_sha256": "20ba43bee9632dead7980fcda950d84b123cd4e0e173109cec0589bf4fe64f7c",
+  "schema": "ERSTREAM_BORN_OUTPUT_DIAGNOSTICS_v1",
+  "status": "unsupported_by_engine_for_model_receptive_field",
+  "test_path": "/scratch16/pclancy3/ycao73/erstream_chargebench_20261130_r01/data/test.xyz",
+  "test_sha256": "7a9070f1abe0506ebfa1a0dbc033cda8f8ccec246805ad3ef2a5af85654e6826",
+  "unsupported_charge_checked": -3
+}

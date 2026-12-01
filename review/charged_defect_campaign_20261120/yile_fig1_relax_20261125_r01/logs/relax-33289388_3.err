@@ -1,0 +1,1 @@
+Invalid model row task=3: MACE-POLAR-1-M-zero-shot	polar	mi3,mi2,mi1,neu,pl1		Yile figure baseline	zero-shot; no local fine-tuning	/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/models/reference/MACE-POLAR-1-M.model	fab8b8713c832f31a2a853aaa22fd638be8a369cbf5095e6b3e982a18d10e93a

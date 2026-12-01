@@ -6,6 +6,12 @@ __pycache__/
 .coverage
 coverage.xml
 .DS_Store
+
+# IDE / editor metadata
+.idea/
+.vscode/
+WelcomeScreen/
+*.iml
 *.egg-info/
 outputs/
 
@@ -17,6 +23,9 @@ outputs/
 *.onnx
 *.traj
 *.xyz
+*.extxyz
+*_train.txt
+*_debug.log
 *.zip
 *.tar
 *.tar.gz

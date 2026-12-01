@@ -1,0 +1,6 @@
+model,charge_label,charge,n_structures,n_failed,n_bfgs_unconverged,n_dft_excluded,n_candidates,mlip_ground_state,dft_ground_state,ground_state_hit,rmsd_gs_all_A,rmsd_gs_local_A,spearman_rho,spearman_p,mlip_gs_minus_dft_gs_relative_energy_eV,diag_min_rmsd_same_distortion_A,diag_min_rmsd_distortion
+MACE-Q-categorical-seed42,mi3,-3,13,0,0,0,13,D_-20,D_0,False,0.04365552297,0.05559156877,-0.6043956044,0.02867270567,0.00210154,0.02586341542,D_-50
+MACE-Q-categorical-seed42,mi2,-2,13,0,0,0,13,D_-50,D_10,False,0.03482883658,0.04612061137,0.2692307692,0.3737330423,0.10768359,0.02381728919,D_-10
+MACE-Q-categorical-seed42,mi1,-1,13,0,0,0,13,D_-20,D_-50,False,0.0413297714,0.06609954799,0.3571428571,0.2309298623,0.7918263,0.0372570179,D_-40
+MACE-Q-categorical-seed42,neu,0,13,0,0,0,13,D_-60,D_-40,False,0.3300144515,0.7517051971,0.3461538462,0.2466252625,1.45246937,0.02386230815,D_50
+MACE-Q-categorical-seed42,pl1,1,13,0,1,1,12,D_-10,D_-20,False,0.3332261788,0.7714550409,0.2587412587,0.4167747689,1.57036835,0.02843896687,D_10

@@ -1,0 +1,81 @@
+{
+  "model_path": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_maceles_ct_qm3_seed42/maceles_ct_qm3_seed42.model",
+  "model_sha256": "cbfce146d4b1db024fb31df025f933cd5b599792dcce550116af4f4cbf4f409f",
+  "model_family": "MACE or MACELES with continuous total_charge and categorical total_spin embeddings",
+  "calculator_info_keys": {
+    "total_charge": "total_charge",
+    "total_spin": "total_spin"
+  },
+  "training_seed": 42,
+  "test_path": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/data/charge_transfer_loo_4path/q_m3/test.xyz",
+  "test_sha256": "29b3e78fbd830df44df0950c91f5ec5a9f9a0eb742cedb3a03c19548b1840700",
+  "torch_version": "2.5.1+cu124",
+  "torch_cuda_version": "12.4",
+  "gpu": "NVIDIA L40S",
+  "metrics": {
+    "heldout_charge": -3,
+    "test_frames": 170,
+    "test_trajectory_count": 4,
+    "test_trajectory_ids": [
+      "q-3/D_-30",
+      "q-3/D_-50",
+      "q-3/D_60",
+      "q-3/Unperturbed"
+    ],
+    "test_spin_multiplicities": [
+      1
+    ],
+    "raw_energy_mae_eV": 0.9500781631955422,
+    "raw_energy_rmse_eV": 0.9890639216781735,
+    "force_component_mae_eV_A": 0.034274744445935174,
+    "force_component_rmse_eV_A": 0.061249342952265313,
+    "within_charge_energy_spearman": 0.9855404515103752,
+    "whole_test_selection_regret_eV": 0.004148670000006405,
+    "dft_selected_trajectory": "q-3/Unperturbed",
+    "model_selected_trajectory": "q-3/Unperturbed",
+    "per_trajectory": [
+      {
+        "trajectory_id": "q-3/D_-30",
+        "frames": 44,
+        "spearman": 0.9991190675359646,
+        "selection_regret_eV": 1.199999815071351e-07,
+        "trajectory_centered_energy_mae_eV": 0.12439853173901451,
+        "trajectory_centered_energy_rmse_eV": 0.19307480840322463
+      },
+      {
+        "trajectory_id": "q-3/D_-50",
+        "frames": 47,
+        "spearman": 0.9994796200575338,
+        "selection_regret_eV": 0.0,
+        "trajectory_centered_energy_mae_eV": 0.11914932792290425,
+        "trajectory_centered_energy_rmse_eV": 0.21240863317889572
+      },
+      {
+        "trajectory_id": "q-3/D_60",
+        "frames": 53,
+        "spearman": 0.9986695165960582,
+        "selection_regret_eV": 0.0004918499999746473,
+        "trajectory_centered_energy_mae_eV": 0.27319459125267465,
+        "trajectory_centered_energy_rmse_eV": 0.4026699917610051
+      },
+      {
+        "trajectory_id": "q-3/Unperturbed",
+        "frames": 26,
+        "spearman": 0.9146862845258472,
+        "selection_regret_eV": 0.004148670000006405,
+        "trajectory_centered_energy_mae_eV": 0.034196309451393,
+        "trajectory_centered_energy_rmse_eV": 0.055161445514841645
+      }
+    ],
+    "energy_offset_calibration": "none; held-out charge is absent from validation",
+    "interpretation_scope": "joint charge/multiplicity transfer; spin multiplicity is fixed by q in this dataset and its independent effect is not identifiable"
+  },
+  "predictions_path": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/runs/c1_maceles_ct_qm3_seed42/heldout/test_predictions.csv",
+  "predictions_sha256": "619b09cea88459f31f57275a64e4117c9451a8ba5a9cccfe197522c6cbe28b41",
+  "limitations": [
+    "held-out charge is absent from training and validation; no test-fitted charge offset is applied",
+    "4 held-out distortion trajectories from two frozen test splits; all are drawn from the same source pool",
+    "fixed-cell, same V_Sb1 defect family and PBE+D3 labels; not charge-state formation energy or transition-level evidence",
+    "minimum selection is among held-out single-point frames, not a relaxed ground-state search"
+  ]
+}

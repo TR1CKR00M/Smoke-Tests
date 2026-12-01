@@ -1,0 +1,6 @@
+model,charge_label,charge,n_structures,n_failed,n_bfgs_unconverged,n_dft_excluded,n_candidates,mlip_ground_state,dft_ground_state,ground_state_hit,rmsd_gs_all_A,rmsd_gs_local_A,spearman_rho,spearman_p,mlip_gs_minus_dft_gs_relative_energy_eV,diag_min_rmsd_same_distortion_A,diag_min_rmsd_distortion
+MACE-ER-T2-scratch-seed43,mi3,-3,15,0,0,0,15,D_60,Rattled,False,0.2341445868,0.4225098698,0.3214285714,0.2427190468,0.00192667,0.04012560028,Unperturbed
+MACE-ER-T2-scratch-seed43,mi2,-2,13,0,0,0,13,D_-60,D_10,False,0.2070192659,0.436130305,0.456043956,0.1172830654,0.10829797,0.03232467854,D_0
+MACE-ER-T2-scratch-seed43,mi1,-1,13,0,0,0,13,D_-60,D_-50,False,0.0659240333,0.1105412845,0.5879120879,0.03458605834,0.61434496,0.05848517711,D_-30
+MACE-ER-T2-scratch-seed43,neu,0,13,0,0,0,13,D_-60,D_-40,False,0.3033359924,0.6732944896,-0.6538461538,0.01534851673,1.45246937,0.05146140154,D_50
+MACE-ER-T2-scratch-seed43,pl1,1,13,0,1,1,12,D_40,D_-20,False,0.3828271917,0.879034746,-0.3846153846,0.2170202258,0.98763946,0.07044980585,D_10

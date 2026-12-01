@@ -1,0 +1,53 @@
+{
+  "schema": "ERSTREAM_CHARGED_DEFECT_ENVIRONMENT_v1",
+  "hardware": {
+    "cluster": "Rockfish",
+    "gpu": "NVIDIA L40S",
+    "cuda_module": "12.6.1",
+    "mace_torch_cuda": "12.8",
+    "published_b200_and_rtx5090_claims_reproduced": false
+  },
+  "environments": {
+    "mace_er": {
+      "python": "3.11.9",
+      "torch": "2.8.0+cu128",
+      "mace_torch": "0.3.15",
+      "mace_er": "0.0.1 (editable, pinned source commit)",
+      "nvalchemi_toolkit_ops": "0.5.0",
+      "warp_lang": "1.17.0",
+      "ase": "3.30.0",
+      "e3nn": "0.4.4",
+      "gpu_training_and_evaluation_verified": true
+    },
+    "dpa4c_er": {
+      "python": "3.11.9",
+      "torch": "2.11.0+cu128",
+      "deepmd_kit": "3.2.0",
+      "deepmd_lr": "0.1.0 (editable, pinned source commit)",
+      "nvalchemi_toolkit_ops": "0.5.0",
+      "warp_lang": "1.17.0",
+      "ase": "3.29.0",
+      "e3nn": "0.6.0",
+      "dpdata": "1.1.0",
+      "mpich": "5.0.2",
+      "gpu_training_verified": true,
+      "gpu_evaluation_verified": true,
+      "optimized_erstream_native_dpa4c_build": false
+    }
+  },
+  "pinned_sources": {
+    "ERStream": "85cf47f54233f315a6e00b4203c6c11963f87c81",
+    "mace-er": "d0403b1c7e2b416d946c7e5922b0272069f930ff",
+    "deepmd-lr": "36ab5ca72933c2970f1c116bd14189acd63317cb"
+  },
+  "frozen_primary_c1_data": {
+    "train_sha256": "54e42e2bb822ba5baab7abb5b567a4faad8e2cef10951554a3b8cd62c7f3e879",
+    "valid_sha256": "db7eac83baa0c5f2159a153d835dbc41c8037e5dee7d3301b6302f253a29f08d",
+    "test_sha256": "7a9070f1abe0506ebfa1a0dbc033cda8f8ccec246805ad3ef2a5af85654e6826"
+  },
+  "scope_limitations": [
+    "No B200 or RTX 5090 scaling claim is inferred from Rockfish L40S runs.",
+    "No DFPT/Born reference labels are present in the charged-defect data; electrical-response accuracy is not scored.",
+    "No author MACE-ER or DPA4C-ER checkpoints were available at the pinned source revisions; the new models are trained or fine-tuned on C1."
+  ]
+}

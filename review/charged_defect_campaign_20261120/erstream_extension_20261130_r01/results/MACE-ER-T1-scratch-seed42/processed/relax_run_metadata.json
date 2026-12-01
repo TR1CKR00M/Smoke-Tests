@@ -1,0 +1,88 @@
+{
+  "command": "python /scratch16/pclancy3/ycao73/erstream_chargebench_20261130_r01/project/mace_er_relax_comparison.py --data-root /scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/data/raw/1_FM_benchmark/V_Sb1/DFT_PBE --model MACE-ER-T1-scratch-seed42=er:/scratch16/pclancy3/ycao73/erstream_chargebench_20261130_r01/runs/mace_er_t1_seed42/mace_er_t1_seed42.model --device cuda --dtype float32 --charges mi3 mi2 mi1 neu pl1 --distortions D_-60 D_-50 D_-40 D_-30 D_-20 D_-10 D_0 D_10 D_20 D_30 D_40 D_50 D_60 Unperturbed Rattled --fmax 0.05 --steps 200 --local-cutoff 4.0 --output-dir /scratch16/pclancy3/ycao73/erstream_chargebench_20261130_r01/results/MACE-ER-T1-scratch-seed42",
+  "timestamp_utc": "2026-11-30T23:28:06+00:00",
+  "platform": "Linux-4.18.0-477.21.1.el8_8.x86_64-x86_64-with-glibc2.28",
+  "python": "3.11.9",
+  "versions": {
+    "mace-torch": "0.3.15",
+    "torch": "2.8.0+cu128",
+    "ase": "3.30.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "torch-dftd": null
+  },
+  "models": [
+    {
+      "name": "MACE-ER-T1-scratch-seed42",
+      "spec": "runs/mace_er_t1_seed42/mace_er_t1_seed42.model",
+      "sha256": "701b9d7e58e8266c53d226849ded1a55c230a48193b317dab8379aaae1d679a0"
+    }
+  ],
+  "settings": {
+    "data_root": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/data/raw/1_FM_benchmark/V_Sb1/DFT_PBE",
+    "model": [
+      "MACE-ER-T1-scratch-seed42=er:/scratch16/pclancy3/ycao73/erstream_chargebench_20261130_r01/runs/mace_er_t1_seed42/mace_er_t1_seed42.model"
+    ],
+    "device": "cuda",
+    "dtype": "float32",
+    "head": "omat_pbe",
+    "dispersion": "none",
+    "charges": [
+      "mi3",
+      "mi2",
+      "mi1",
+      "neu",
+      "pl1"
+    ],
+    "distortions": [
+      "D_-60",
+      "D_-50",
+      "D_-40",
+      "D_-30",
+      "D_-20",
+      "D_-10",
+      "D_0",
+      "D_10",
+      "D_20",
+      "D_30",
+      "D_40",
+      "D_50",
+      "D_60",
+      "Unperturbed",
+      "Rattled"
+    ],
+    "max_structures": null,
+    "fmax": 0.05,
+    "steps": 200,
+    "local_cutoff": 4.0,
+    "defect_site": null,
+    "set_total_charge": true,
+    "include_unconverged_refs": false,
+    "output_dir": "results/MACE-ER-T1-scratch-seed42",
+    "output": null,
+    "show": false
+  },
+  "global_dft_ground_state_charges": [
+    "mi1",
+    "mi2",
+    "mi3",
+    "neu",
+    "pl1"
+  ],
+  "spin_multiplicity_by_charge": {
+    "-3": 1,
+    "-2": 2,
+    "-1": 1,
+    "0": 2,
+    "1": 1
+  },
+  "calculator_charge_spin_aliases": {
+    "total_charge": "atoms.info[total_charge] and atoms.info[charge]",
+    "total_spin": "atoms.info[total_spin] and atoms.info[spin]",
+    "external_field": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

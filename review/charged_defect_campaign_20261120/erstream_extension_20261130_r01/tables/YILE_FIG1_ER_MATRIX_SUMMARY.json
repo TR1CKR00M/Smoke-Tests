@@ -1,0 +1,39 @@
+{
+  "actual_rows_by_new_model": {
+    "DPA4C-ER-scratch-seed42": 67,
+    "DPA4C-ER-scratch-seed43": 67,
+    "MACE-ER-OMAT-medium-FT-seed42": 67,
+    "MACE-ER-OMAT-medium-FT-seed43": 67,
+    "MACE-ER-T1-scratch-seed42": 67,
+    "MACE-ER-T1-scratch-seed43": 67,
+    "MACE-ER-T2-scratch-seed42": 67,
+    "MACE-ER-T2-scratch-seed43": 67
+  },
+  "base_rows_preserved": 1340,
+  "combined_rows": 1876,
+  "er_extension_rows": 536,
+  "expected_rows_by_new_model": {
+    "DPA4C-ER-scratch-seed42": 67,
+    "DPA4C-ER-scratch-seed43": 67,
+    "MACE-ER-OMAT-medium-FT-seed42": 67,
+    "MACE-ER-OMAT-medium-FT-seed43": 67,
+    "MACE-ER-T1-scratch-seed42": 67,
+    "MACE-ER-T1-scratch-seed43": 67,
+    "MACE-ER-T2-scratch-seed42": 67,
+    "MACE-ER-T2-scratch-seed43": 67
+  },
+  "figure_start_roster": "13 distortions per q plus q=-3 Unperturbed and Rattled; Rattled is not plotted on the distortion axis",
+  "files": {
+    "combined": "YILE_FIG1_ER_COMPLETE_POINT_MATRIX.csv",
+    "coverage": "YILE_FIG1_ER_COMPLETE_POINT_COVERAGE.tsv",
+    "extension": "ERSTREAM_EXTENSION_POINT_MATRIX.csv"
+  },
+  "new_profile_energies_available": 533,
+  "new_relaxation_attempted": 536,
+  "new_relaxation_converged": 533,
+  "schema": "YILE_FIG1_ER_COMPLETE_POINT_MATRIX_v1",
+  "status_counts_for_new_models": {
+    "model_failure": 3,
+    "relaxed": 533
+  }
+}

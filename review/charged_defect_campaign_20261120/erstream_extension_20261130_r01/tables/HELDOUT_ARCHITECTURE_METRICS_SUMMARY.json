@@ -1,0 +1,20 @@
+{
+  "aggregation": {
+    "candidate_regret": "averaged over five charges; held-out single-point frames only",
+    "energy_mae": "test-frame-weighted per-charge MAE after offsets fitted on validation only",
+    "force_rmse": "square root of test-frame-weighted mean per-charge component RMSE squared"
+  },
+  "all_observed_models_share_primary_test": true,
+  "limitations": [
+    "test frames are grouped into only two held-out distortion trajectories and are correlated",
+    "same-charge, fixed-cell V_Sb1 evaluation does not establish charge-state or defect transfer",
+    "the four local zero-shot foundation checkpoints are evaluated on this split; upstream reported points without compatible per-frame forces are not included in this metric table",
+    "Born/pair-response accuracy is not scored because no DFPT/Born labels are present"
+  ],
+  "missing_planned_metrics": [],
+  "observed_checkpoints": 19,
+  "primary_test_hashes": [
+    "7a9070f1abe0506ebfa1a0dbc033cda8f8ccec246805ad3ef2a5af85654e6826"
+  ],
+  "schema": "ERSTREAM_ARCHITECTURE_HELDOUT_METRICS_v1"
+}

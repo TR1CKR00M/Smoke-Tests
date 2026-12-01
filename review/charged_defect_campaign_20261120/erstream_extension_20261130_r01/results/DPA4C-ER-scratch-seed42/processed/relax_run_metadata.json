@@ -1,0 +1,90 @@
+{
+  "command": "python /scratch16/pclancy3/ycao73/erstream_chargebench_20261130_r01/project/dpa4c_er_relax_comparison.py --data-root /scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/data/raw/1_FM_benchmark/V_Sb1/DFT_PBE --model DPA4C-ER-scratch-seed42=dpa:/scratch16/pclancy3/ycao73/erstream_chargebench_20261130_r01/runs/dpa4c_er_seed42/model_ema.ckpt.pt --device cuda --dtype float32 --charges mi3 mi2 mi1 neu pl1 --distortions D_-60 D_-50 D_-40 D_-30 D_-20 D_-10 D_0 D_10 D_20 D_30 D_40 D_50 D_60 Unperturbed Rattled --fmax 0.05 --steps 200 --local-cutoff 4.0 --output-dir /scratch16/pclancy3/ycao73/erstream_chargebench_20261130_r01/results/DPA4C-ER-scratch-seed42",
+  "timestamp_utc": "2026-12-01T01:40:17+00:00",
+  "platform": "Linux-4.18.0-477.21.1.el8_8.x86_64-x86_64-with-glibc2.28",
+  "python": "3.11.9",
+  "versions": {
+    "deepmd-kit": "3.2.0",
+    "deepmd-lr": "0.1.0",
+    "torch": "2.11.0+cu128",
+    "ase": "3.29.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "nvalchemi-toolkit-ops": "0.5.0",
+    "warp-lang": "1.17.0"
+  },
+  "models": [
+    {
+      "name": "DPA4C-ER-scratch-seed42",
+      "spec": "runs/dpa4c_er_seed42/model_ema.ckpt.pt",
+      "sha256": "546b412b3f48de71285f9307a3915141e9b2a5a957a7c4f66c5081b91915f7a1"
+    }
+  ],
+  "settings": {
+    "data_root": "/scratch16/pclancy3/ycao73/charged_defect_lr_20261120_r01/data/raw/1_FM_benchmark/V_Sb1/DFT_PBE",
+    "model": [
+      "DPA4C-ER-scratch-seed42=dpa:/scratch16/pclancy3/ycao73/erstream_chargebench_20261130_r01/runs/dpa4c_er_seed42/model_ema.ckpt.pt"
+    ],
+    "device": "cuda",
+    "dtype": "float32",
+    "head": "omat_pbe",
+    "dispersion": "none",
+    "charges": [
+      "mi3",
+      "mi2",
+      "mi1",
+      "neu",
+      "pl1"
+    ],
+    "distortions": [
+      "D_-60",
+      "D_-50",
+      "D_-40",
+      "D_-30",
+      "D_-20",
+      "D_-10",
+      "D_0",
+      "D_10",
+      "D_20",
+      "D_30",
+      "D_40",
+      "D_50",
+      "D_60",
+      "Unperturbed",
+      "Rattled"
+    ],
+    "max_structures": null,
+    "fmax": 0.05,
+    "steps": 200,
+    "local_cutoff": 4.0,
+    "defect_site": null,
+    "set_total_charge": true,
+    "include_unconverged_refs": false,
+    "output_dir": "results/DPA4C-ER-scratch-seed42",
+    "output": null,
+    "show": false
+  },
+  "global_dft_ground_state_charges": [
+    "mi1",
+    "mi2",
+    "mi3",
+    "neu",
+    "pl1"
+  ],
+  "spin_multiplicity_by_charge": {
+    "-3": 1,
+    "-2": 2,
+    "-1": 1,
+    "0": 2,
+    "1": 1
+  },
+  "calculator_charge_spin_aliases": {
+    "total_charge": "atoms.info[total_charge] and atoms.info[charge]",
+    "total_spin": "atoms.info[total_spin] and atoms.info[spin]",
+    "external_field": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

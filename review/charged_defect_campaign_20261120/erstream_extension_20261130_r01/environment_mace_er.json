@@ -1,0 +1,14 @@
+{
+  "versions": {
+    "torch": "2.8.0+cu128",
+    "mace-torch": "0.3.15",
+    "mace-er": "0.0.1",
+    "nvalchemi-toolkit-ops": "0.5.0",
+    "warp-lang": "1.17.0",
+    "ase": "3.30.0",
+    "e3nn": "0.4.4"
+  },
+  "torch_cuda": "12.8",
+  "cuda_available_on_setup_host": false,
+  "mace_er_path": "/scratch16/pclancy3/ycao73/erstream_chargebench_20261130_r01/src/mace-er/mace_er/__init__.py"
+}
