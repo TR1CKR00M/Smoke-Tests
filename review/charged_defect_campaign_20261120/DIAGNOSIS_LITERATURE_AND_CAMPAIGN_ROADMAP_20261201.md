@@ -125,7 +125,7 @@ Potential figure sequence: (1) current full family comparison; (2) charge × pat
 
 ## 6. Immediate execution order
 
-1. Finish Skipjack QE smoke and the bounded D_-60 pilot, preserving its cross-code status and run manifest.
+1. Skipjack QE smoke and the bounded five-step D_-60 pilot are complete. The run is reproducible and all SCF steps converged, but the final ionic force is above threshold and the result remains cross-code diagnostic evidence. Use it to scope a matched VASP rerun or multi-geometry QE–VASP calibration; do not add it to training or held-out labels.
 2. Complete the no-new-DFT path-level residual/uncertainty report and reconcile the stale LOCO status row in a new dated registry/addendum.
 3. Use pilot results to decide whether the next oracle should be a matched VASP D_-60 rerun, a QE–VASP calibration set, or both.
 4. Only after that gate passes, launch the equal-budget active-learning experiment and matched ablation matrix.
@@ -156,3 +156,19 @@ The corrected fixed-cell BFGS job `2408515` used the same 8-CPU/24-GB/30-minute 
 The force and energy trend shows that the first local steps move downhill under this QE setup. The fourth-step energy `−14813.55130692 Ry` is an unconverged SCF snapshot and must not be included. The run did not meet the 0.01 eV/Å ionic convergence threshold and is not a completed relaxation or a VASP comparison. No training labels or frozen manifests were changed. All 13 files listed in `/weka/scratch/jhu/pclancy3/yi/charged_mlip/reports/SHA256SUMS_q1_Dm60_relax5_r03.txt` passed; the full machine-side record is `/weka/scratch/jhu/pclancy3/yi/charged_mlip/reports/q1_Dm60_relax5_r03_run_manifest.json`.
 
 **Interpretation:** the Skipjack DFT executable, UPFs, scheduler allocation, MPI transport, fixed-geometry SCF, force parser, and a bounded ionic step sequence have now been exercised. The pilot does not resolve whether the T2 runaway is a model charge/PME instability, a learned-force/energy inconsistency, or OOD minimization. The next science gate is a matched VASP rerun or a multi-geometry QE–VASP calibration; no QE data should enter the C1 training target before that gate passes.
+
+### Extended five-step rerun (r04)
+
+To distinguish the earlier wall-time stop from a reproducible trajectory, job `2409807` repeated the same five-step fixed-cell BFGS sequence from the original frozen input in the new directory `runs/q1_Dm60_relax5_r04/`, with a 120-minute cap. It finished normally in 39:09 (`Slurm COMPLETED`, QE `JOB DONE`, exit 0), using 8 CPUs and 24 GB. All five SCFs converged for 59 atoms, `q=+1` / 330 electrons; the validator found finite energies and forces. Energies and QE aggregate total forces (Ry, Ry/Bohr) were:
+
+| Ionic step | SCF iterations | Energy (Ry) | Total force (Ry/Bohr) |
+|---:|---:|---:|---:|
+| 1 | 21 | −14807.69382605 | 8.752865 |
+| 2 | 18 | −14811.87801673 | 2.368506 |
+| 3 | 16 | −14812.88547923 | 1.393502 |
+| 4 | 16 | −14813.55130697 | 0.684571 |
+| 5 | 15 | −14813.87561317 | 0.343651 |
+
+All five points reproduce r03's first three converged points; r04 resolves the previously partial fourth point and completes the requested fifth point. The final maximum atomic force is `4.618449 eV/Å`, above the `0.01 eV/Å` ionic threshold. This is a completed five-step diagnostic, not a relaxed minimum or accepted training/reference label. QE remains unmatched to the VASP reference in pseudopotentials and related settings, so the energy is not a cross-code accuracy score. No benchmark labels or manifests were changed.
+
+Input SHA256: `19ab46e832d40e234ee32d14faf79539e9fc826792fc9202c164bacca000376a`; output SHA256: `2df083dbc82244bffd0164b3189665d64e61b94e0a4365b12948b163a9dc1c40`. The manifest is `/weka/scratch/jhu/pclancy3/yi/charged_mlip/reports/q1_Dm60_relax5_r04_run_manifest.json` (SHA256 `fad207e474c6161582e67303be5a8e94709395d2aeba3756e4ff980ef4e5af65`); `sha256sum -c` passed its 13-file inventory at `/weka/scratch/jhu/pclancy3/yi/charged_mlip/reports/SHA256SUMS_q1_Dm60_relax5_r04.txt` (inventory SHA256 `7fc224170a0dc1cc3e55fdec8169e23ea145b8a538cc56f49775abacd28cb23b`).
